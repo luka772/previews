@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23C30B30%22/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/moon-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/vendor/three.core.js">
 <style>
 @font-face{font-family:"Moon";src:url(assets/fonts/moon-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Moon";src:url(assets/fonts/moon-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -60,56 +61,65 @@ a{color:inherit}
 .sheet ul a{font:700 34px/1.1 "Moon";text-decoration:none;word-spacing:-.16em}
 .sheet__x{position:absolute;top:28px;right:var(--g);background:none;border:1px solid #fff;color:#fff;border-radius:999px;padding:10px 18px;font:500 14px "Ubuntu";cursor:pointer}
 
-/* ---------- hero (dimensional: photo plane, type plane, capsule plane) ---------- */
-.hero{position:relative;height:170vh;background:var(--nacht)}
-.hero__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero__bg{position:absolute;inset:-6% 0 0;will-change:transform}
-.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,34,38,.6) 0%,rgba(28,34,38,0) 24%),linear-gradient(90deg,rgba(28,34,38,.82) 0%,rgba(28,34,38,.62) 38%,rgba(28,34,38,.18) 68%,rgba(28,34,38,0) 82%)}
-.hero__type{position:absolute;left:var(--g);right:var(--g);bottom:clamp(110px,15vh,170px);color:#fff;will-change:transform;z-index:2}
-.hero h1{font-size:clamp(60px,10.4vw,196px);max-width:10ch;text-shadow:0 2px 30px rgba(28,34,38,.25)}
-.hero__sub{margin-top:clamp(18px,2.4vw,30px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;font-size:clamp(17px,1.35vw,21px);font-weight:300}
-.hero__sub p{max-width:30ch}
-.hero__cap{position:absolute;z-index:3;right:var(--g);bottom:clamp(60px,9vh,110px);width:clamp(180px,21vw,330px);aspect-ratio:.62;border-radius:999px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);will-change:transform;border:6px solid #fff}
-.hero__cap img{width:100%;height:120%;object-fit:cover;will-change:transform}
-.hero__cap figcaption{position:absolute;left:50%;bottom:18%;translate:-50% 0;background:#fff;color:var(--navy);font:500 13px/1 "Ubuntu";padding:10px 14px;border-radius:999px;white-space:nowrap}
-.hero__cap figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rood);margin-right:8px;vertical-align:1px}
+
+/* ---------- 3D hero ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.h3{position:relative;height:760vh;background:#161B1F}
+.h3__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.h3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h3__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(22,27,31,.82) 0%,rgba(22,27,31,0) 46%),linear-gradient(90deg,rgba(22,27,31,.6) 0%,rgba(22,27,31,0) 50%)}
+.h3__load{position:absolute;inset:0;z-index:6;background:#161B1F;display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.h3__load.done{opacity:0;visibility:hidden}
+.h3__load span{width:18px;height:18px;border-radius:50%;background:var(--rood);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.6}}
+.chap{position:absolute;left:var(--g);right:var(--g);bottom:clamp(50px,9vh,110px);color:#fff;z-index:3;pointer-events:none}
+.chap > div{position:absolute;left:0;bottom:0;width:min(1100px,100%)}
+.chap .k{display:block;font:500 13px/1 "Ubuntu";letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.7;margin-bottom:22px}
+.chap h1,.chap h2{font-size:clamp(54px,9vw,170px)}
+.chap h2{font-size:clamp(46px,7vw,128px)}
+.chap p{margin-top:22px;max-width:40ch;font-weight:300;font-size:clamp(17px,1.35vw,21px);color:#E2E7EA}
+.chap .acts{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.wi{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform .9s var(--ease)}
+.chap .on .wi{transform:none}
+.chap .fade{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease) .15s,transform .6s var(--ease) .15s}
+.chap .on .fade{opacity:1;transform:none}
+.chap > div:not(.on) .wi{transition-duration:.45s;transform:translateY(-135%)}
+.chap > div{visibility:visible}.chap > div:not(.on){visibility:hidden;transition:visibility 0s .5s}
+.chap > div:not(.on) .fade{transition-delay:0s}
+.rail{transition:opacity .5s;position:absolute;right:var(--g);top:50%;translate:0 -50%;z-index:3;display:grid;gap:14px;justify-items:end}
+.rail span{display:flex;align-items:center;gap:12px;font:500 13px/1 "Ubuntu";color:rgba(255,255,255,.45);transition:color .4s}
+.rail span::after{content:"";width:28px;height:2px;border-radius:2px;background:rgba(255,255,255,.25);transition:width .5s var(--ease),background-color .4s}
+.rail span.on{color:#fff}.rail span.on::after{width:56px;background:var(--rood)}
 @media (max-width:760px){
-  .hero{height:150vh}
-  .hero__type{bottom:auto;top:19vh}
-  .hero__sub .btn{display:none}
-  .hero__cap{width:34vw;right:var(--g);left:auto;bottom:5vh;border-width:4px}
-  .hero__cap figcaption{display:none}
-  .hero__bg img{object-position:62% 60%}
-  .hero__shade{background:linear-gradient(180deg,rgba(28,34,38,.75) 0%,rgba(28,34,38,.25) 55%,rgba(28,34,38,.6) 100%)}
+  .h3{height:620vh}
+  .chap{bottom:auto;top:15vh}.chap > div{bottom:auto;top:0}
+  .h3__veil{background:linear-gradient(180deg,rgba(22,27,31,.85) 0%,rgba(22,27,31,0) 50%)}
+  .rail{display:none}
 }
 
-/* ---------- intro statement: words get laid like bricks ---------- */
-.intro{position:relative;background:var(--kalk);padding:clamp(120px,16vw,240px) 0 clamp(100px,12vw,180px);border-radius:var(--r) var(--r) 0 0;margin-top:-6vh;z-index:2}
-.intro__grid{display:grid;grid-template-columns:1fr minmax(240px,340px);gap:clamp(40px,6vw,110px);align-items:end}
-.intro__txt{font-size:clamp(36px,5.2vw,86px)}
-.intro__txt .w{color:#C3C8CB;transition:color .35s var(--ease)}
-.intro__txt .w.on{color:var(--navy)}
-.intro__txt .w.on.r{color:var(--rood)}
-.intro__aside p{font-size:18px;color:var(--soft);margin-bottom:26px}
-.intro__aside figure{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:.78}
-.intro__aside img{width:100%;height:100%;object-fit:cover}
-@media (max-width:900px){.intro__grid{grid-template-columns:1fr}.intro__aside{max-width:420px}}
+/* ---------- reveal: geen render ---------- */
+.real{position:relative;height:260vh;background:#161B1F}
+.real__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.real__img{position:absolute;inset:0;clip-path:inset(var(--ct,22%) var(--cs,36%) var(--ct,22%) var(--cs,36%) round var(--cr,999px));will-change:clip-path}
+.real__img img{width:100%;height:100%;object-fit:cover;transform:scale(var(--is,1.25))}
+.real__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,27,31,.7),rgba(22,27,31,0) 55%);opacity:var(--sh,0)}
+.real h2{position:relative;z-index:2;color:#fff;text-align:center;font-size:clamp(52px,9.5vw,180px);text-shadow:0 6px 40px rgba(0,0,0,.45);transform:scale(var(--ts,1))}
+.real__cap{position:absolute;left:var(--g);bottom:clamp(36px,7vh,80px);z-index:2;color:#fff;max-width:46ch;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 20px))}
+.real__cap p{font-weight:300;font-size:clamp(17px,1.3vw,20px);color:#E8ECEE;margin-bottom:22px}
 
-/* ---------- de muur (peak) ---------- */
-.wall{position:relative;height:360vh;background:var(--nacht)}
-.wall__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.wall canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wall__copy{position:absolute;left:var(--g);bottom:clamp(36px,7vh,80px);z-index:2;width:min(560px,calc(100% - 2*var(--g)))}
-.wall__card{background:rgba(28,34,38,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:var(--r);padding:clamp(22px,2.6vw,38px);display:grid}
-.wall__card > div{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.wall__card > div.on{opacity:1;transform:none}
-.wall__card h2{font-size:clamp(30px,3.6vw,54px);margin-bottom:12px}
-.wall__card p{color:#D9DEE1;font-weight:300;font-size:clamp(16px,1.2vw,18px)}
-.wall__tag{position:absolute;top:clamp(100px,14vh,140px);right:var(--g);z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.wall__tag span{font:500 13px/1 "Ubuntu";padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;transition:background-color .3s,color .3s}
-.wall__tag span.on{background:#fff;color:var(--navy)}
-@media (max-width:760px){.wall{height:300vh}.wall__tag{display:none}}
+/* ---------- marquee ---------- */
+.mq{background:var(--rood);color:#fff;overflow:hidden;padding:clamp(18px,2.4vw,34px) 0;transform:rotate(-2deg) scale(1.04);margin:-30px 0 40px;position:relative;z-index:3}
+.mq__row{display:flex;width:max-content;gap:.5em;font:700 clamp(54px,8vw,140px)/1 "Moon";word-spacing:-.16em;white-space:nowrap;will-change:transform}
+.mq__row span{display:inline-flex;align-items:center;gap:.5em}
+.mq__row i{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:#fff}
+.mq__row .o{color:transparent;-webkit-text-stroke:2px #fff}
+
+/* ---------- cursor ---------- */
+.cur{position:fixed;left:0;top:0;z-index:80;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--rood);pointer-events:none;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background-color .3s;mix-blend-mode:normal}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(195,11,48,.18);border:1px solid var(--rood)}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
 
 /* ---------- standaard inbegrepen (lateral) ---------- */
 .incl{position:relative;height:420vh;background:var(--wit)}
@@ -239,13 +249,10 @@ a{color:inherit}
 .rv.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .hero{height:100vh}.hero__bg,.hero__type,.hero__cap,.hero__cap img{transform:none!important}
-  .wall{height:auto}.wall__stage{position:relative}
-  .wall__card > div{opacity:0}.wall__card > div:last-child{opacity:1;transform:none}
+  .h3{height:100vh}.real{height:100vh}.wi{transform:none!important;transition:none}.chap .fade{opacity:1;transform:none}
   .incl{height:auto;padding:90px 0}.incl__stage{position:static;height:auto;display:block}
   .incl__track{overflow-x:auto;transform:none!important}
   .rv{opacity:1;transform:none;transition:none}
-  .intro__txt .w{color:var(--navy)}.intro__txt .w.r{color:var(--rood)}
   .stamp{transition:none}
   .close{cursor:auto}.close__ring{display:none}
   .fam__photo img{transform:none!important}
@@ -278,51 +285,37 @@ a{color:inherit}
 </div>
 
 <main id="main">
-<!-- 1 · HERO -->
-<section class="hero" id="hero" aria-label="Huizen zonder zorgen">
-  <div class="hero__stage">
-    <div class="hero__bg" data-depth="bg"><img src="assets/img/hero.webp" alt="Afgewerkte nieuwbouwvilla van Bouw Bossu met witte gevel en zwarte aluminium ramen" fetchpriority="high"></div>
-    <div class="hero__shade"></div>
-    <div class="hero__type" data-depth="type">
-      <h1 class="moon">Huizen <span class="l">zonder</span> zorgen<span class="dot"></span></h1>
-      <div class="hero__sub">
-        <p>Van de grond tot de sleutel, bij één partner. Nieuwbouw in Roeselare, Izegem en omstreken.</p>
-        <a class="btn btn--white" href="#aanbod">Bekijk het aanbod</a>
-      </div>
-    </div>
-    <figure class="hero__cap" data-depth="cap">
-      <img src="assets/img/keuken.webp" alt="Keuken met werkblad in natuursteen">
-      <figcaption>Instapklaar afgewerkt</figcaption>
-    </figure>
-  </div>
-</section>
 
-<!-- 2 · INTRO -->
-<section class="intro" id="intro">
-  <div class="wrap intro__grid">
-    <p class="intro__txt moon" id="introTxt">Wij kopen de grond. Wij metselen zelf. Wij werken af met de beste vakmannen, niet de goedkoopste. En jij krijgt de sleutel<span class="dot"></span></p>
-    <div class="intro__aside rv">
-      <p>Bossu is een familiebedrijf uit Rumbeke. Projectontwikkelaar, bouwer en erkend vastgoedmakelaar onder één dak.</p>
-      <figure><img src="assets/img/kraan.webp" alt="Werfleiders van Bossu overlopen de plannen op de werf" loading="lazy"></figure>
+<section class="h3" id="hero" aria-label="Huizen zonder zorgen: zo bouwen wij">
+  <div class="h3__stage">
+    <canvas id="house" role="img" aria-label="Een 3D-woning die zichzelf steen per steen opbouwt: grond, ruwbouw, dak, ramen, oprit, en dan gaan de lichten aan"></canvas>
+    <div class="h3__veil"></div>
+    <div class="h3__load" id="load"><span></span></div>
+    <div class="rail" aria-hidden="true"><span data-r="0">Grond</span><span data-r="1">Ruwbouw</span><span data-r="2">Dak en ramen</span><span data-r="3">Oprit en terras</span><span data-r="4">Sleutel</span></div>
+    <div class="chap" id="chap">
+      <div data-c="0" class="on">
+        <h1 class="moon sp">Huizen <span class="l">zonder</span> zorgen<span class="dot"></span></h1>
+        <p class="fade">Van de grond tot de sleutel, bij één partner. Nieuwbouw in Roeselare, Izegem en omstreken.</p>
+        <div class="acts fade"><a class="btn btn--red" href="#bezoek">Plan je bezoek</a><a class="btn btn--ghost" style="color:#fff" href="#aanbod">Bekijk het aanbod</a></div>
+      </div>
+      <div data-c="1"><span class="k fade">Grond</span><h2 class="moon sp">Het begint met grond<span class="dot"></span></h2><p class="fade">Wij kopen zelf de grond, verkavelen en tekenen samen met de architect.</p></div>
+      <div data-c="2"><span class="k fade">Ruwbouw</span><h2 class="moon sp">Steen per steen. <span class="l">Door onze eigen metsers.</span></h2><p class="fade">Wie bij Bossu metselt, werkt bij Bossu. De ruwbouw blijft in eigen beheer.</p></div>
+      <div data-c="3"><span class="k fade">Dak en ramen</span><h2 class="moon sp">Afgewerkt door <span class="l">de besten, niet de goedkoopsten.</span></h2><p class="fade">Aluminium ramen en deuren zitten standaard in.</p></div>
+      <div data-c="4"><span class="k fade">Oprit en terras</span><h2 class="moon sp">Oprit en terras? <span class="l">Gewoon inbegrepen.</span></h2><p class="fade">Geen maanden bijbetalen en zelf afwerken na de sleutel.</p></div>
+      <div data-c="5"><span class="k fade">Sleutel</span><h2 class="moon sp">Lichten aan. <span class="l">Welkom thuis</span><span class="dot"></span></h2><div class="acts fade"><a class="btn btn--red" href="#bezoek">Plan je bezoek</a></div></div>
     </div>
   </div>
 </section>
 
-<!-- 3 · DE MUUR (peak) -->
-<section class="wall" id="muur" aria-label="Hoe wij bouwen: van werf tot woning">
-  <div class="wall__stage">
-    <canvas id="wallCanvas" role="img" aria-label="Een werf verandert steen per steen in een afgewerkte bakstenen woning"></canvas>
-    <div class="wall__tag" aria-hidden="true"><span data-s="0">Grond</span><span data-s="1">Ruwbouw</span><span data-s="2">Afwerking</span><span data-s="3">Sleutel</span></div>
-    <div class="wall__copy">
-      <div class="wall__card">
-        <div data-c="0"><h2 class="moon">Het begint met grond.</h2><p>Wij kopen zelf de grond aan, verkavelen en tekenen samen met de architect. Nog voor de eerste steen weten we wat er komt.</p></div>
-        <div data-c="1"><h2 class="moon">Steen per steen. Door onze eigen metsers.</h2><p>De ruwbouw blijft in eigen beheer. Geen ploeg die we niet kennen: wie bij Bossu metselt, werkt bij Bossu.</p></div>
-        <div data-c="2"><h2 class="moon">Afgewerkt door de besten.</h2><p>Voor de afwerking kiezen we de meest kwalitatieve vakmannen, niet de goedkoopste. Met een kritisch oog op de werf.</p></div>
-        <div data-c="3"><h2 class="moon">En dan: de sleutel.</h2><p>Eén partner van begin tot eind. Je volgt mee op met je eigen projectleider. Huizen zonder zorgen.</p></div>
-      </div>
-    </div>
+<section class="real" id="echt" aria-label="Geen render, een echte Bossu">
+  <div class="real__stage" id="realStage">
+    <div class="real__img"><img src="assets/img/af.webp" alt="Afgewerkte bakstenen nieuwbouwwoning van Bossu met donker pannendak" loading="lazy"></div>
+    <h2 class="moon">Geen render<span class="dot"></span></h2>
+    <div class="real__cap"><p>Dit is een echte Bossu-woning. Gevelmetselwerk door onze eigen ploeg, afgewerkt opgeleverd.</p><a class="btn btn--white" href="#aanbod">Bekijk ons aanbod</a></div>
   </div>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="mq__row" id="mq"></div></div>
 
 <!-- 4 · STANDAARD INBEGREPEN (lateral) -->
 <section class="incl" id="incl" aria-label="Standaard inbegrepen">
@@ -455,18 +448,27 @@ a{color:inherit}
 
 <a class="wa" id="wa" href="https://wa.me/32496101201" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></i>Stel je vraag</a>
 
-<script>
-(()=>{
+<div class="cur" id="cur" aria-hidden="true"></div>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script type="module">
+import { createHouse } from './assets/house.js';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>1-Math.pow(1-t,3);
-const prog=el=>{const r=el.getBoundingClientRect();const span=r.height-innerHeight;return span>0?clamp(-r.top/span):clamp(1-(r.top+r.height)/(innerHeight+r.height));};
+const prog=el=>{const r=el.getBoundingClientRect();const span=r.height-innerHeight;return span>0?clamp(-r.top/span):0;};
 const vis=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height));};
+
+/* smooth scroll */
+let lenis=null;
+if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,wheelMultiplier:.9,smoothTouch:false});
+  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf);};requestAnimationFrame(raf);window.__lenis=lenis;
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:0,duration:1.6});}}));}
 
 /* nav + menu */
 const nav=document.getElementById('nav'),wa=document.getElementById('wa'),sheet=document.getElementById('sheet'),mb=document.querySelector('.nav__menu');
-mb.addEventListener('click',()=>{sheet.hidden=false;mb.setAttribute('aria-expanded','true');sheet.querySelector('a').focus();});
-const closeSheet=()=>{sheet.hidden=true;mb.setAttribute('aria-expanded','false');};
+mb.addEventListener('click',()=>{sheet.hidden=false;mb.setAttribute('aria-expanded','true');lenis&&lenis.stop();sheet.querySelector('a').focus();});
+const closeSheet=()=>{sheet.hidden=true;mb.setAttribute('aria-expanded','false');lenis&&lenis.start();};
 sheet.querySelector('.sheet__x').addEventListener('click',closeSheet);
 sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){closeSheet();mb.focus();}});
@@ -475,135 +477,97 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){closeSheet();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
 document.querySelectorAll('.rv,#duo').forEach(el=>io.observe(el));
 
-/* intro words */
-const it=document.getElementById('introTxt');
-const redWords=new Set(['zelf.','sleutel']);
-it.innerHTML=it.innerHTML.split(/(<span class="dot"><\/span>)/).map(chunk=>chunk.startsWith('<span')?chunk:chunk.split(' ').filter(Boolean).map(w=>`<span class="w${redWords.has(w)?' r':''}">${w}</span>`).join(' ')).join('');
-const words=[...it.querySelectorAll('.w')];
+/* split headline words for mask reveal */
+document.querySelectorAll('.sp').forEach(h=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return;}const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.className='wi';i.textContent=w;o.append(i);f.append(o);});c.replaceWith(f);}
+    else if(c.nodeType===1&&!c.classList.contains('dot'))walk(c);
+    else if(c.nodeType===1){const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.className='wi';c.replaceWith(o);i.append(c);o.append(i);}
+  });};walk(h);
+  h.querySelectorAll('.wi').forEach((w,k)=>w.style.transitionDelay=(k*45)+'ms');
+});
 
-/* hero */
-const hero=document.getElementById('hero'),hbg=hero.querySelector('[data-depth=bg]'),htype=hero.querySelector('[data-depth=type]'),hcap=hero.querySelector('[data-depth=cap]'),hcapImg=hcap.querySelector('img');
+/* 3D house */
+const hero=document.getElementById('hero'),chaps=[...document.querySelectorAll('#chap > div')],rails=[...document.querySelectorAll('.rail span')];
+let house=null;
+try{house=createHouse(document.getElementById('house'),{reduced:RM});}catch(e){console.error(e);}
+setTimeout(()=>document.getElementById('load').classList.add('done'),house?650:0);
+const stageOf=p=>p<.06?0:p<.2?1:p<.52?2:p<.74?3:p<.88?4:5;
+let curStage=0;
 
-/* ================= DE MUUR ================= */
-const wall=document.getElementById('muur'),cv=document.getElementById('wallCanvas'),cx=cv.getContext('2d');
-const cards=[...wall.querySelectorAll('[data-c]')],tags=[...wall.querySelectorAll('[data-s]')];
-const imgW=new Image(),imgA=new Image();imgW.src='assets/img/werf.webp';imgA.src='assets/img/af.webp';
-let W=0,H=0,DPR=1,bricks=[],rows=16;
-function cover(img,w,h){const s=Math.max(w/img.naturalWidth,h/img.naturalHeight);const dw=img.naturalWidth*s,dh=img.naturalHeight*s;return{s,ox:(w-dw)/2,oy:(h-dh)/2};}
-function layout(){
-  DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  rows=W<760?13:17;const bh=H/rows,bw=bh*(W<760?2.4:3.1);bricks=[];
-  for(let r=0;r<rows;r++){const y=H-(r+1)*bh;const off=(r%2)?-bw/2:0;let i=0;
-    for(let x=off;x<W;x+=bw,i++){bricks.push({x,y,w:bw,h:bh,r,i});}}
-  const n=bricks.length;bricks.forEach(b=>{const cols=Math.ceil(W/b.w)+1;
-    // laid bottom-up; within a course alternately left->right and right->left like a real metser
-    const pos=(b.r%2?(cols-1-b.i):b.i)/cols;b.t=(b.r+pos*.92)/rows;});
-}
-function drawWall(p){
-  if(!imgW.complete||!imgA.complete||!W)return;
-  cx.setTransform(DPR,0,0,DPR,0,0);
-  const cw=cover(imgW,W,H),ca=cover(imgA,W,H);
-  // phase map
-  const lay=clamp((p-.14)/.62);           // bricks laid
-  const seal=clamp((p-.78)/.1);            // joints disappear
-  const push=clamp((p-.88)/.12);           // slow push-in at the end
-  // werf underneath, darkens as the wall rises
-  cx.globalAlpha=1;cx.drawImage(imgW,cw.ox,cw.oy,imgW.naturalWidth*cw.s,imgW.naturalHeight*cw.s);
-  cx.fillStyle=`rgba(28,34,38,${.15+lay*.45})`;cx.fillRect(0,0,W,H);
-  const g=Math.max(1.4,H/rows*.07); // mortar joint
-  let lineY=H;
-  for(const b of bricks){
-    const a=clamp((lay-b.t)/(1.6/rows));
-    if(a<=0)continue;
-    const e=ease(a);const dy=(1-e)*-b.h*.9;
-    cx.save();cx.globalAlpha=Math.min(1,e*1.4);
-    cx.fillStyle='#CFC8BC';cx.fillRect(b.x-g/2,b.y-g/2+dy*.3,b.w+g,b.h+g);
-    cx.beginPath();cx.rect(b.x+g/2,b.y+g/2+dy,b.w-g,b.h-g);cx.clip();
-    cx.drawImage(imgA,ca.ox,ca.oy+dy,imgA.naturalWidth*ca.s,imgA.naturalHeight*ca.s);
-    cx.restore();
-    if(a<1)lineY=Math.min(lineY,b.y);
-  }
-  // mortar shows between laid bricks until sealed
-  if(seal>0){cx.globalAlpha=ease(seal);
-    const s=1+push*.06;cx.save();cx.translate(W/2,H/2);cx.scale(s,s);cx.translate(-W/2,-H/2);
-    cx.drawImage(imgA,ca.ox,ca.oy,imgA.naturalWidth*ca.s,imgA.naturalHeight*ca.s);cx.restore();
-    cx.globalAlpha=push*.25;cx.fillStyle='#1C2226';cx.fillRect(0,0,W,H);cx.globalAlpha=1;}
-  // the metsersdraad: a red guide line at the course being laid
-  if(lay>0&&lay<1&&seal===0){const ly=Math.max(0,H-Math.ceil(lay*rows)*(H/rows));
-    cx.globalAlpha=1;cx.strokeStyle='#C30B30';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,ly+.5);cx.lineTo(W,ly+.5);cx.stroke();
-    cx.fillStyle='#C30B30';[18,W-18].forEach(x=>{cx.beginPath();cx.arc(x,ly,6,0,Math.PI*2);cx.fill();});}
-  // captions
-  const stage=p<.16?0:p<.72?1:p<.9?2:3;
-  cards.forEach((c,i)=>c.classList.toggle('on',i===stage));tags.forEach((t,i)=>t.classList.toggle('on',i<=stage));
-}
-let lastWall=-1;
-function wallTick(force){const p=RM?1:prog(wall);if(force||Math.abs(p-lastWall)>.0005){lastWall=p;drawWall(p);}}
-addEventListener('resize',()=>{layout();wallTick(true);});
-imgW.onload=imgA.onload=()=>{layout();wallTick(true);};
+/* reveal + marquee */
+const real=document.getElementById('echt'),rs=document.getElementById('realStage');
+const mq=document.getElementById('mq');
+const words=['Grond','Ruwbouw','Afwerking','Sleutel','Huizen zonder zorgen'];
+mq.innerHTML=Array.from({length:3},()=>words.map((w,i)=>`<span class="${i%2?'o':''}">${w}<i></i></span>`).join('')).join('');
+let mqx=0,lastY=scrollY;
 
-/* ================= INCLUDED (lateral) ================= */
+/* lateral */
 const incl=document.getElementById('incl'),track=document.getElementById('inclTrack'),caps=[...track.querySelectorAll('.cap figure img')];
-
-/* familie parallax */
 const famImg=document.getElementById('famImg');
 
-/* main loop */
-let ticking=false;
 function frame(){
-  ticking=false;
-  nav.classList.toggle('solid',scrollY>innerHeight*.6);
-  wa.classList.toggle('show',scrollY>innerHeight*.9);
+  const y=scrollY,vel=y-lastY;lastY=y;
+  nav.classList.toggle('solid',y>hero.offsetHeight-innerHeight*.5);
+  wa.classList.toggle('show',y>innerHeight*.9);
+  const hp=RM?1:prog(hero);
+  if(house)house.set(hp);
+  const st=RM?0:stageOf(hp);
+  if(st!==curStage){curStage=st;chaps.forEach((c,i)=>c.classList.toggle('on',i===st));}
+  rails.forEach((r,i)=>r.classList.toggle('on',hp>.06&&i<=Math.max(0,st-1)));document.querySelector('.rail').style.opacity=st?1:0;
+  // geen render
+  const rp=RM?1:prog(real);const a=ease(clamp(rp/.62));
+  rs.style.setProperty('--cs',((1-a)*(innerWidth<760?22:36))+'%');rs.style.setProperty('--ct',((1-a)*(innerWidth<760?24:20))+'%');
+  rs.style.setProperty('--cr',(a<1?Math.round(999*(1-a)+var_r()*a):var_r())+'px');
+  rs.style.setProperty('--is',(1.25-a*.22).toFixed(3));rs.style.setProperty('--ts',(1-a*.25).toFixed(3));
+  rs.style.setProperty('--sh',clamp((rp-.55)/.2).toFixed(3));rs.style.setProperty('--co',clamp((rp-.62)/.2).toFixed(3));
+  // marquee drifts and speeds up with scroll
+  if(!RM){mqx-= .6+Math.abs(vel)*.35;const w=mq.scrollWidth/3;if(-mqx>w)mqx+=w;mq.style.transform=`translate3d(${mqx}px,0,0) skewX(${clamp(-vel*.25,-12,12)}deg)`;}
   if(!RM){
-    const hp=prog(hero);
-    hbg.style.transform=`translate3d(0,${hp*8}vh,0) scale(${1.08-hp*.06})`;
-    htype.style.transform=`translate3d(0,${-hp*26}vh,0)`;
-    hcap.style.transform=`translate3d(0,${-hp*62}vh,0) rotate(${hp*-6}deg)`;
-    hcapImg.style.transform=`translate3d(0,${-hp*10}%,0)`;
-    htype.style.opacity=1-clamp((hp-.55)/.4);
-    // intro words
-    const ip=clamp((innerHeight*.85-it.getBoundingClientRect().top)/(it.offsetHeight+innerHeight*.35));
-    const n=Math.round(ip*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
-    // lateral
     if(innerWidth>760){const lp=prog(incl);const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-ease(lp)*max}px,0,0)`;
       caps.forEach(im=>{const r=im.parentElement.getBoundingClientRect();const c=(r.left+r.width/2)/innerWidth;im.style.setProperty('--z',(1.04+Math.abs(c-.5)*.25).toFixed(3));});}
     famImg.style.transform=`translate3d(0,${(vis(famImg.parentElement)-.5)*-14}%,0)`;
   }
-  wallTick();
+  requestAnimationFrame(frame);
 }
-const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
-if(RM){words.forEach(w=>w.classList.add('on'));}
-layout();frame();
+const var_r=()=>innerWidth<760?22:40;
+requestAnimationFrame(frame);
+
+/* cursor */
+const cur=document.getElementById('cur');let cx=-50,cy=-50,tx=-50,ty=-50;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.card,.cap')));
+(function cl(){cx+=(tx-cx)*.25;cy+=(ty-cy)*.25;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(cl);})();
 
 /* aanbod filter */
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const f=b.dataset.f;document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='alles'||c.dataset.t===f));
+  lenis&&lenis.resize();
 }));
-/* alert form (concept: no data is sent) */
 document.getElementById('alertForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(!f.checkValidity()){f.reportValidity();return;}
   f.innerHTML='<p class="ok">Top. We laten het je weten zodra er nieuw aanbod is.</p>';});
 
-/* close: the kijkwoning opens under your hand */
-const cl=document.getElementById('bezoek');
-let tx=.72,ty=.5,mx=.72,my=.5,rad=0,trad=0,inside=false,t0=performance.now();
+/* close: capsule spotlight */
+const clS=document.getElementById('bezoek');
+let ctx=.72,cty=.5,mx=.72,my=.5,rad=0,inside=false,t0=performance.now();
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-cl.addEventListener('pointermove',e=>{const r=cl.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;inside=true;});
-cl.addEventListener('pointerleave',()=>{inside=false;});
-function closeLoop(now){
-  const v=vis(cl);
-  if(v>0&&v<1.01){
-    if(!fine||!inside){const t=(now-t0)/1000;tx=(innerWidth<760?.62:.74)+Math.sin(t*.6)*.08;ty=(innerWidth<760?.8:.5)+Math.cos(t*.8)*.06;}
-    mx+=(tx-mx)*.12;my+=(ty-my)*.12;
-    trad=Math.min(innerWidth,innerHeight)*(innerWidth<760?.2:(RM?.36:(inside&&fine?.36:.32)))*clamp(v*1.6);
-    rad+=(trad-rad)*.1;
-    cl.style.setProperty('--mx',(mx*100).toFixed(2)+'%');cl.style.setProperty('--my',(my*100).toFixed(2)+'%');cl.style.setProperty('--rad',rad.toFixed(1)+'px');const cw=cl.clientWidth,ch=cl.clientHeight,hw=rad*.65,hh=rad*1.1;cl.style.setProperty('--l',(mx*cw-hw)+'px');cl.style.setProperty('--rr',(cw-mx*cw-hw)+'px');cl.style.setProperty('--t',(my*ch-hh)+'px');cl.style.setProperty('--b',(ch-my*ch-hh)+'px');
+clS.addEventListener('pointermove',e=>{const r=clS.getBoundingClientRect();ctx=(e.clientX-r.left)/r.width;cty=(e.clientY-r.top)/r.height;inside=true;});
+clS.addEventListener('pointerleave',()=>{inside=false;});
+(function closeLoop(now){
+  const v=vis(clS);
+  if(v>0){
+    if(!fine||!inside){const t=(now-t0)/1000;ctx=(innerWidth<760?.62:.74)+Math.sin(t*.6)*.08;cty=(innerWidth<760?.8:.5)+Math.cos(t*.8)*.06;}
+    mx+=(ctx-mx)*.12;my+=(cty-my)*.12;
+    const trad=Math.min(innerWidth,innerHeight)*(innerWidth<760?.2:.34)*clamp(v*1.6);rad+=(trad-rad)*.1;
+    const cw=clS.clientWidth,ch=clS.clientHeight,hw=rad*.65,hh=rad*1.1;
+    clS.style.setProperty('--mx',(mx*100).toFixed(2)+'%');clS.style.setProperty('--my',(my*100).toFixed(2)+'%');clS.style.setProperty('--rad',rad.toFixed(1)+'px');
+    clS.style.setProperty('--l',(mx*cw-hw)+'px');clS.style.setProperty('--rr',(cw-mx*cw-hw)+'px');clS.style.setProperty('--t',(my*ch-hh)+'px');clS.style.setProperty('--b',(ch-my*ch-hh)+'px');
   }
   requestAnimationFrame(closeLoop);
-}
-requestAnimationFrame(closeLoop);
-})();
+})(performance.now());
+
 </script>
 </body>
 </html>
