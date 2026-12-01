@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .legende{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:13px}
 .legende span{display:flex;align-items:center;gap:7px;opacity:.9}
 .tag{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.tag.vast{background:var(--navy);color:#fff}.tag.houden{background:#fbe7eb;color:var(--rood)}.tag.weg{background:#e7f1ea;color:#2f6b43}
+.tag.vast{background:var(--navy);color:#fff}.tag.korting{background:var(--rood);color:#fff;margin-bottom:4px}.tag.houden{background:#fbe7eb;color:var(--rood)}.tag.weg{background:#e7f1ea;color:#2f6b43}
 .held .tag.vast{background:#fff;color:var(--navy)}
 .lijst{display:flex;flex-direction:column;gap:14px}
 .item{background:#fff;border-radius:22px;padding:20px 22px;border:1px solid var(--lijn);transition:border-color .2s,opacity .2s}
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="lijst" id="lijst"></div>
   <aside class="zij">
     <div class="som">
-      <small>Jullie website, eenmalig</small>
+      <small>Jullie website, eenmalig</small><div style="font-size:13px;opacity:.7;margin-top:4px">Offerte: <s>€ 10.000</s></div>
       <div class="tot" id="tot">€ 10.000 <span>excl. btw</span></div>
       <div class="bespaar" id="bespaar"></div>
       <div class="rij"><span>Hosting, updates en back-ups</span><b>€ 25 <em>/ maand</em></b></div>
@@ -140,10 +140,8 @@ const ONDERDELEN = [
   { id: 'seo', titel: 'Gevonden blijven in Google', wat: 'Titels, beschrijvingen en zoektermen per pagina, de basis voor AI-zoekmachines, doorverwijzing van alle oude adressen, en Analytics, Search Console en de Meta-pixel.', advies: 'vast',
     reden: 'Zonder doorverwijzingen verliezen jullie de plaatsen die de huidige site in Google heeft opgebouwd. Dat kost meer aanvragen dan het bespaart.', keuzes: [{ id: 'ja', label: 'Inbegrepen', prijs: 500 }] },
   { id: 'zabun', titel: 'Koppeling met Zabun', wat: 'Woningen, projecten met loten en verkocht-labels komen vanzelf op de site, met de juiste prijs (6 % of 21 % btw). Aanvragen, kijkmomenten en zoekfiches gaan terug naar Zabun. Een jaar opvolging.', advies: 'houden',
-    keuzes: [
-      { id: 'volledig', label: 'Volledige koppeling', sub: 'aanbod en aanvragen automatisch', prijs: 2400, advies: 'Jullie werken verder in Zabun zoals nu en de site is altijd juist.' },
-      { id: 'hand', label: 'Aanbod zelf invoeren', sub: 'via het beheer van de site', prijs: 900, advies: 'Elke woning tikken jullie twee keer in: in Zabun en op de site. Prijzen, opties en verkocht-labels lopen sneller achter, en aanvragen komen enkel per mail, niet in Zabun.' },
-    ] },
+    reden: 'Jullie werken verder in Zabun zoals nu en de site is altijd juist. Deze koppeling geven we met korting mee.',
+    keuzes: [{ id: 'volledig', label: 'Volledige koppeling', prijs: 1500, was: 2400 }] },
   { id: 'teksten', titel: 'Teksten voor de hele site', wat: 'Wij schrijven alle teksten in jullie toon en met de zoektermen erin. Achteraf passen jullie ze zelf aan.', advies: 'houden',
     keuzes: [
       { id: 'alles', label: 'Wij schrijven alles', prijs: 1200, advies: 'Klaar zonder werk aan jullie kant, en sterk voor Google.' },
@@ -210,23 +208,24 @@ function render() {
     const k = gekozen(o), vol = o.keuzes[0], minder = k.id !== vol.id;
     return `<article class="item ${minder ? 'geschrapt' : ''}">
       <div class="boven"><div><i class="tag ${o.advies}">${TAG[o.advies]}</i><h2 style="margin-top:8px">${esc(o.titel)}</h2><p class="wat">${esc(o.wat)}</p></div>
-        <div class="prijs">${eur(k.prijs)}${minder ? `<s>${eur(vol.prijs)}</s>` : ''}</div></div>
+        <div class="prijs">${k.was ? '<i class="tag korting">Korting</i><br>' : ''}${eur(k.prijs)}${minder ? `<s>${eur(vol.prijs)}</s>` : k.was ? `<s>${eur(k.was)}</s>` : ''}</div></div>
       ${o.keuzes.length > 1 ? `<div class="keuzes">${o.keuzes.map((x) => `<button class="${x.id === k.id ? 'aan' : ''}" data-o="${o.id}" data-k="${x.id}"><b>${esc(x.label)}</b><em>${x.sub ? esc(x.sub) + ' · ' : ''}${eur(x.prijs)}</em></button>`).join('')}</div>` : ''}
-      ${o.advies === 'vast' ? `<div class="slot">🔒 ${esc(o.reden)}</div>` : k.advies ? `<div class="advies"><span>${minder ? '⚠️' : '✓'}</span><span>${minder ? '<b>Wat je inlevert:</b> ' : ''}${esc(k.advies)}</span></div>` : ''}
+      ${o.advies === 'vast' ? `<div class="slot">🔒 ${esc(o.reden)}</div>` : o.reden && o.keuzes.length === 1 ? `<div class="advies"><span>✓</span><span>${esc(o.reden)}</span></div>` : k.advies ? `<div class="advies"><span>${minder ? '⚠️' : '✓'}</span><span>${minder ? '<b>Wat je inlevert:</b> ' : ''}${esc(k.advies)}</span></div>` : ''}
     </article>`;
   }).join('');
   const t = totaal();
   document.getElementById('tot').innerHTML = `${eur(t)} <span>excl. btw</span>`;
   document.getElementById('tot2').textContent = eur(t);
-  document.getElementById('bespaar').textContent = t < VOL ? `${eur(VOL - t)} minder dan het volledige pakket` : 'Het volledige pakket uit de offerte';
+  const korting = ONDERDELEN.reduce((s, o) => s + (gekozen(o).was ? gekozen(o).was - gekozen(o).prijs : 0), 0);
+  document.getElementById('bespaar').textContent = `${eur(VOL - t)} minder dan de offerte` + (korting && t < VOL - korting ? ` (waarvan ${eur(korting)} korting)` : korting ? ' (korting op de Zabun-koppeling)' : '');
   const weg = ONDERDELEN.filter((o) => gekozen(o).id !== o.keuzes[0].id);
-  document.getElementById('schrap').innerHTML = `<h3>Aangepast tegenover de offerte</h3>${weg.length ? `<ul>${weg.map((o) => `<li>${esc(o.titel)}: ${esc(gekozen(o).label.toLowerCase())} (− ${eur(o.keuzes[0].prijs - gekozen(o).prijs)})</li>`).join('')}</ul>` : '<p class="leeg" style="margin:0">Nog niets aangepast.</p>'}`;
+  document.getElementById('schrap').innerHTML = `<h3>Aangepast tegenover de offerte</h3>${weg.length ? `<ul><li>Koppeling met Zabun: korting (− ${eur(900)})</li>${weg.map((o) => `<li>${esc(o.titel)}: ${esc(gekozen(o).label.toLowerCase())} (− ${eur(o.keuzes[0].prijs - gekozen(o).prijs)})</li>`).join('')}</ul>` : '<ul style="margin:0"><li>Koppeling met Zabun: korting (− € 900)</li></ul>'}`;
   const isVoorstel = ONDERDELEN.every((o) => keuze[o.id] === (VOORSTEL[o.id] || o.keuzes[0].id));
   document.getElementById('voorstel').classList.toggle('aan', isVoorstel);
 }
 
 function samenvatting() {
-  const regels = ONDERDELEN.map((o) => `- ${o.titel}: ${gekozen(o).label} (${eur(gekozen(o).prijs)})`);
+  const regels = ONDERDELEN.map((o) => `- ${o.titel}: ${gekozen(o).label} (${eur(gekozen(o).prijs)}${gekozen(o).was ? ', korting op ' + eur(gekozen(o).was) : ''})`);
   return `Onze keuze voor de nieuwe website van Bouw Bossu\n\n${regels.join('\n')}\n\nTotaal eenmalig: ${eur(totaal())} excl. btw\nHosting: € 25 per maand excl. btw`;
 }
 function kies() {
