@@ -111,10 +111,10 @@
       {
         "k": "gemeentes",
         "t": "Pagina per gemeente",
-        "d": "Een eigen pagina per gemeente: Houthulst, Izegem, Roeselare, Oostrozebeke, Staden en Zwevezele, elk met een eigen tekst en zoektermen. Vandaag staan jullie voor 'nieuwbouw Izegem', 'nieuwbouw Rumbeke' en 'nieuwbouw appartement Roeselare' niet in de top 20 van Google. In de vragenlijst: hoofddoel 3, 'SEO per gemeente'. Sjabloon € 300 + € 100 per gemeente.",
+        "d": "Een eigen pagina per gemeente: Houthulst, Izegem, Roeselare, Oostrozebeke, Staden en Zwevezele, elk met een eigen tekst en zoektermen. Vandaag staan jullie voor 'nieuwbouw Izegem', 'nieuwbouw Rumbeke' en 'nieuwbouw appartement Roeselare' niet in de top 20 van Google. In de vragenlijst: hoofddoel 3, 'SEO per gemeente'. Sjabloon € 300 + € 50 per gemeente.",
         "aan": true,
         "betaald": true,
-        "perGemeente": 100
+        "perGemeente": 50
       }
     ],
     "vast": [
@@ -169,7 +169,7 @@
       "k": "zabun",
       "t": "Koppeling met Zabun",
       "d": "Woningen, projecten en verkocht-labels komen vanzelf op de site. Aanvragen en kijkmomenten gaan terug naar Zabun, met een mail als vangnet. Een jaar opvolging.",
-      "p": 1500,
+      "p": 1200,
       "was": 2400,
       "lock": true
     },
