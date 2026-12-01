@@ -285,7 +285,8 @@
       }
     ],
     "verbergStijlen": [
-      "split"
+      "split",
+      "zacht"
     ]
   },
   "maand": {
@@ -295,6 +296,5 @@
     "aan": true,
     "balk": "+ maandelijkse SEO, te bespreken na de lancering"
   },
-  "fotoPos": "50% 60%",
   "logoLicht": "logo-wit.svg"
 }
