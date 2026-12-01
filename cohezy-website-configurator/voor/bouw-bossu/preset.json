@@ -5,7 +5,6 @@
   "logo": "logo.svg",
   "foto": "gebouw.webp",
   "stijl": "eigen",
-  "font": "modern",
   "open": true,
   "geenPakketten": true,
   "fotos": [
@@ -252,5 +251,41 @@
       ]
     ],
     "noot": "Negen op tien bezoekers zoeken vandaag op jullie naam, niet op wat jullie bouwen. In de gemeenten waar jullie bouwen staan nu Bordes, Immoweb, Dewaele en Danneels bovenaan."
+  },
+  "huisstijl": {
+    "naam": "Moon + Ubuntu",
+    "kleurNaam": "Bossu-rood #C30B30 en navy #2E363C",
+    "h": "'Moon', 'Ubuntu', sans-serif",
+    "b": "'Ubuntu', sans-serif",
+    "fonts": [
+      {
+        "familie": "Moon",
+        "bestand": "moon-Bold.woff2",
+        "gewicht": "400 900"
+      },
+      {
+        "familie": "Moon",
+        "bestand": "moon-Light.woff2",
+        "gewicht": "100 399"
+      },
+      {
+        "familie": "Ubuntu",
+        "bestand": "ubuntu-Light.woff2",
+        "gewicht": 300
+      },
+      {
+        "familie": "Ubuntu",
+        "bestand": "ubuntu-Regular.woff2",
+        "gewicht": 400
+      },
+      {
+        "familie": "Ubuntu",
+        "bestand": "ubuntu-Medium.woff2",
+        "gewicht": 500
+      }
+    ],
+    "verbergStijlen": [
+      "split"
+    ]
   }
 }
