@@ -56,12 +56,12 @@
   ],
   "prijzen": {
     "ontwerp": 1500,
-    "fundament": 875,
-    "cms": 350,
-    "vast": 175,
-    "seo": 350,
-    "aeo": 350,
-    "tracking": 350,
+    "fundament": 750,
+    "cms": 300,
+    "vast": 150,
+    "seo": 300,
+    "aeo": 300,
+    "tracking": 300,
     "hosting": 25
   },
   "vergelijk": {
@@ -73,7 +73,7 @@
     "diensten": 0,
     "geenDiensten": true,
     "aeo": true,
-    "tracking": false,
+    "tracking": true,
     "gemeentes": [
       "Houthulst",
       "Izegem",
@@ -111,7 +111,7 @@
       {
         "k": "gemeentes",
         "t": "Pagina per gemeente",
-        "d": "Een eigen pagina per gemeente: Houthulst, Izegem, Roeselare, Oostrozebeke, Staden en Zwevezele, elk met een eigen tekst en zoektermen. Vandaag staan jullie voor 'nieuwbouw Izegem', 'nieuwbouw Rumbeke' en 'nieuwbouw appartement Roeselare' niet in de top 20 van Google. In de vragenlijst: hoofddoel 3, 'SEO per gemeente'. Sjabloon € 350 + € 100 per gemeente.",
+        "d": "Een eigen pagina per gemeente: Houthulst, Izegem, Roeselare, Oostrozebeke, Staden en Zwevezele, elk met een eigen tekst en zoektermen. Vandaag staan jullie voor 'nieuwbouw Izegem', 'nieuwbouw Rumbeke' en 'nieuwbouw appartement Roeselare' niet in de top 20 van Google. In de vragenlijst: hoofddoel 3, 'SEO per gemeente'. Sjabloon € 300 + € 100 per gemeente.",
         "aan": true,
         "betaald": true,
         "perGemeente": 100
@@ -159,7 +159,10 @@
         "t": "Veelgestelde vragen",
         "d": "Antwoorden die ook AI-zoekmachines oppikken. In de vragenlijst: later."
       }
-    ]
+    ],
+    "trackingVast": {
+      "d": "Elke stap van een bezoeker meten (projectpagina bekeken, aanvraag, klik op bellen of WhatsApp) en elke aanvraag als conversie doorgeven aan Google en Meta. Nodig voor jullie advertenties, dus altijd mee."
+    }
   },
   "extras": [
     {
