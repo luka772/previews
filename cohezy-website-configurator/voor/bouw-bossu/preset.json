@@ -4,7 +4,7 @@
   "kleur": "#C30B30",
   "logo": "logo.svg",
   "foto": "gebouw.webp",
-  "stijl": "split",
+  "stijl": "eigen",
   "font": "modern",
   "open": true,
   "geenPakketten": true,
@@ -56,7 +56,7 @@
     "Realisaties"
   ],
   "prijzen": {
-    "ontwerp": 1400,
+    "ontwerp": 1500,
     "fundament": 875,
     "cms": 350,
     "vast": 175,
