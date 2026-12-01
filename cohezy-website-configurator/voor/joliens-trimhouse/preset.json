@@ -1,0 +1,129 @@
+{
+  "bedrijf": "Joliens Trimhouse",
+  "sector": "hondentrimsalon",
+  "kleur": "#5f8378",
+  "logo": "logo.png",
+  "foto": "flo.jpg",
+  "stijl": "editorial",
+  "font": "zacht",
+  "open": true,
+  "fotos": [
+    "w1.jpg",
+    "w2.jpg",
+    "w3.jpg",
+    "w4.jpg",
+    "w5.jpg",
+    "w6.jpg"
+  ],
+  "tekst": {
+    "titel": [
+      "Een verhaal dat",
+      "doet kwispelen"
+    ],
+    "sub": "Liefdevolle zorg voor je hond in Roeselare en omgeving. Professionele hondenkapper sinds 2016.",
+    "cta": "Online afspraak maken",
+    "navCta": "Afspraak maken",
+    "menu": [
+      "Diensten",
+      "Prijzen",
+      "Foto's",
+      "Huisregels"
+    ],
+    "chip": "Enkel op afspraak · ma t/m vr",
+    "link": "Bekijk de prijzen →",
+    "trust": "Professionele hondenkapper sinds 2016",
+    "fcA": [
+      "Sinds 2016",
+      "hondenkapper in Roeselare"
+    ],
+    "fcB": [
+      "Online afspraak",
+      "Kies zelf je moment"
+    ],
+    "rev": [
+      "Iepersestraat 310",
+      "Roeselare · enkel op afspraak"
+    ],
+    "badge": "MET LIEFDE ✦ ZONDER STRESS ✦ ROESELARE ✦ "
+  },
+  "diensten": [
+    "Wassen en drogen",
+    "Knippen of scheren",
+    "Puppygewenning",
+    "Nagels knippen",
+    "Prijzen per ras",
+    "Huisregels"
+  ],
+  "fotoPos": "50% 30%",
+  "fotoBreed": "flo-breed.jpg",
+  "logoRond": true,
+  "paginas": {
+    "pakket": "basis",
+    "diensten": 0,
+    "aeo": false,
+    "tracking": false,
+    "gemeentes": [
+      "Roeselare"
+    ],
+    "vast": [
+      {
+        "k": "dienstenp",
+        "t": "Diensten",
+        "d": "Wassen en drogen, knippen of scheren, puppygewenning en nagels knippen.",
+        "aan": true
+      },
+      {
+        "k": "prijzen",
+        "t": "Prijzen",
+        "d": "Je prijslijst per ras, duidelijk en overzichtelijk.",
+        "aan": true
+      },
+      {
+        "k": "fotos",
+        "t": "Foto's",
+        "d": "Je mooiste trimbeurten in een galerij.",
+        "aan": true
+      },
+      {
+        "k": "huisregels",
+        "t": "Huisregels",
+        "d": "Afspraken, annuleren en wat je baasjes moeten weten.",
+        "aan": true
+      },
+      {
+        "k": "contact",
+        "t": "Contact & online afspraak",
+        "d": "Adres, openingsuren, kaart en je knop om online een afspraak te maken.",
+        "aan": true
+      },
+      {
+        "k": "privacy",
+        "t": "Privacy & cookies",
+        "d": "Wettelijk verplicht, altijd mee.",
+        "lock": true
+      },
+      {
+        "k": "over",
+        "t": "Over Jolien",
+        "d": "Je verhaal sinds 2016 en hoe je met honden werkt. Baasjes kiezen een persoon."
+      },
+      {
+        "k": "faq",
+        "t": "Veelgestelde vragen",
+        "d": "Hoe vaak trimmen? Hoe lang duurt het? Ook goed voor Google en AI."
+      }
+    ],
+    "cms": [
+      {
+        "k": "realisaties",
+        "t": "Voor & na",
+        "d": "Voor- en na-foto's van je trimbeurten, die je zelf toevoegt."
+      },
+      {
+        "k": "nieuws",
+        "t": "Nieuws & sluitingsdagen",
+        "d": "Zelf je vakanties, sluitingsdagen en acties aankondigen."
+      }
+    ]
+  }
+}
