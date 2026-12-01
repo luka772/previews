@@ -172,8 +172,8 @@
     },
     {
       "k": "melding",
-      "t": "Melding bij nieuw aanbod",
-      "d": "Bezoekers schrijven zich in en krijgen een bericht bij een nieuwe woning.",
+      "t": "Mail bij een nieuwe woning",
+      "d": "Bezoekers schrijven zich in met hun voorkeur (gemeente, type, budget). Zetten jullie een nieuwe woning in Zabun, dan krijgen ze automatisch een mail met foto, prijs en link. Jullie hoeven niets extra te doen.",
       "p": 400,
       "aan": true
     },
