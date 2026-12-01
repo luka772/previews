@@ -112,7 +112,9 @@
       {
         "k": "gemeentes",
         "t": "Pagina per gemeente",
-        "d": "Gevonden worden op 'nieuwbouw + gemeente'. In de vragenlijst: in een latere fase."
+        "d": "Een eigen pagina voor Houthulst, Izegem, Roeselare, Oostrozebeke, Staden en Zwevezele. Vandaag staan jullie voor 'nieuwbouw Izegem', 'nieuwbouw Rumbeke' en 'nieuwbouw appartement Roeselare' niet in de top 20 van Google. In de vragenlijst: hoofddoel 3, 'SEO per gemeente'. Eén sjabloon, het aantal gemeentes verandert de prijs niet.",
+        "aan": true,
+        "betaald": true
       }
     ],
     "vast": [
@@ -197,5 +199,57 @@
       "aan": true
     }
   ],
-  "eigenDesign": "https://luka772.github.io/previews/bouw-bossu-preview/"
+  "eigenDesign": "https://luka772.github.io/previews/bouw-bossu-preview/",
+  "seoScan": {
+    "titel": "Jullie posities in Google (scan van bouwbossu.be, oktober 2026)",
+    "goed": [
+      [
+        "bossu",
+        "1e"
+      ],
+      [
+        "nieuwbouw te koop roeselare",
+        "2e"
+      ],
+      [
+        "nieuwbouw roeselare",
+        "3e"
+      ],
+      [
+        "nieuwbouwprojecten",
+        "11e"
+      ],
+      [
+        "nieuwbouwwoning",
+        "15e"
+      ]
+    ],
+    "slecht": [
+      [
+        "nieuwbouw rumbeke",
+        "niet in top 20"
+      ],
+      [
+        "nieuwbouw izegem",
+        "niet in top 20"
+      ],
+      [
+        "nieuwbouw ingelmunster",
+        "niet in top 20"
+      ],
+      [
+        "nieuwbouw appartement roeselare",
+        "niet in top 20"
+      ],
+      [
+        "bouwpromotor roeselare",
+        "enkel via Maps"
+      ],
+      [
+        "kijkwoning",
+        "52e"
+      ]
+    ],
+    "noot": "Negen op tien bezoekers zoeken vandaag op jullie naam, niet op wat jullie bouwen. In de gemeenten waar jullie bouwen staan nu Bordes, Immoweb, Dewaele en Danneels bovenaan."
+  }
 }
