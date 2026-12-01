@@ -8,53 +8,194 @@
   "font": "modern",
   "open": true,
   "geenPakketten": true,
-  "fotos": ["villa.webp", "r-modern.webp", "r-rijwoning.webp", "r-living2.webp", "r-terras.webp", "kijkwoning.webp"],
+  "fotos": [
+    "villa.webp",
+    "r-modern.webp",
+    "r-rijwoning.webp",
+    "r-living2.webp",
+    "r-terras.webp",
+    "kijkwoning.webp"
+  ],
   "tekst": {
-    "titel": ["Huizen", "zonder zorgen"],
+    "titel": [
+      "Huizen",
+      "zonder zorgen"
+    ],
     "sub": "Nieuwbouwwoningen en appartementen rond Rumbeke, van de grond tot de sleutel. Ramen, vloeren, oprit en terras zitten er standaard in.",
     "cta": "Bekijk het aanbod",
     "navCta": "Plan een gesprek",
-    "menu": ["Aanbod", "Projecten", "Kijkwoning", "Over ons"],
+    "menu": [
+      "Aanbod",
+      "Projecten",
+      "Kijkwoning",
+      "Over ons"
+    ],
     "chip": "Eerst je huidige woning verkocht",
     "link": "Bezoek de kijkwoning →",
     "trust": "Familiebedrijf uit Rumbeke",
-    "fcA": ["Eigen ruwbouw", "met eigen metsers"],
-    "fcB": ["Instapklaar", "oprit en terras inbegrepen"],
-    "rev": ["Izegemsestraat 53", "Rumbeke"],
+    "fcA": [
+      "Eigen ruwbouw",
+      "met eigen metsers"
+    ],
+    "fcB": [
+      "Instapklaar",
+      "oprit en terras inbegrepen"
+    ],
+    "rev": [
+      "Izegemsestraat 53",
+      "Rumbeke"
+    ],
     "badge": "HUIZEN ZONDER ZORGEN ✦ RUMBEKE ✦ "
   },
-  "diensten": ["Nieuwbouwwoningen", "Appartementen", "Projecten", "Kijkwoning", "Eigendom verkopen", "Realisaties"],
-  "prijzen": { "ontwerp": 1400, "fundament": 875, "cms": 350, "vast": 175, "seo": 350, "aeo": 350, "tracking": 350, "hosting": 25 },
-  "vergelijk": { "t": "Offerte", "p": 10000 },
+  "diensten": [
+    "Nieuwbouwwoningen",
+    "Appartementen",
+    "Projecten",
+    "Kijkwoning",
+    "Eigendom verkopen",
+    "Realisaties"
+  ],
+  "prijzen": {
+    "ontwerp": 1400,
+    "fundament": 875,
+    "cms": 350,
+    "vast": 175,
+    "seo": 350,
+    "aeo": 350,
+    "tracking": 350,
+    "hosting": 25
+  },
+  "vergelijk": {
+    "t": "Offerte",
+    "p": 10000
+  },
   "paginas": {
     "pakket": null,
     "diensten": 0,
     "geenDiensten": true,
     "aeo": true,
     "tracking": false,
-    "gemeentes": ["Houthulst", "Izegem", "Roeselare", "Oostrozebeke", "Staden", "Zwevezele"],
+    "gemeentes": [
+      "Houthulst",
+      "Izegem",
+      "Roeselare",
+      "Oostrozebeke",
+      "Staden",
+      "Zwevezele"
+    ],
     "cms": [
-      { "k": "aanbod", "t": "Aanbod: nieuwbouw en herverkoop", "d": "Elke woning een eigen pagina, met foto's, de juiste btw-prijs en EPC. Filteren op type, gemeente en prijs. Komt vanzelf uit Zabun: 5 of 50 woningen, zelfde prijs.", "enkel": true, "aan": true },
-      { "k": "projecten", "t": "Projecten met loten", "d": "Lendeleedsestraat, Gentsestraat, straks Kleine Veldstraat, met de beschikbaarheid per lot. Ook de landingspagina voor jullie Google-advertenties.", "aan": true },
-      { "k": "realisaties", "t": "Realisaties", "d": "Afgewerkte projecten als bewijs van kwaliteit. Jullie voegen ze zelf toe.", "aan": true },
-      { "k": "nieuws", "t": "Nieuws en opendeurdagen", "d": "Nieuwe projecten, opendeurdagen en opleveringen. In de vragenlijst: later, eventueel te bekijken.", "aan": true },
-      { "k": "gemeentes", "t": "Pagina per gemeente", "d": "Gevonden worden op 'nieuwbouw + gemeente'. In de vragenlijst: in een latere fase." }
+      {
+        "k": "aanbod",
+        "t": "Aanbod: nieuwbouw en herverkoop",
+        "d": "Elke woning een eigen pagina, met foto's, de juiste btw-prijs en EPC. Filteren op type, gemeente en prijs. Komt vanzelf uit Zabun: 5 of 50 woningen, zelfde prijs.",
+        "enkel": true,
+        "aan": true
+      },
+      {
+        "k": "projecten",
+        "t": "Projecten met loten",
+        "d": "Lendeleedsestraat, Gentsestraat, straks Kleine Veldstraat, met de beschikbaarheid per lot. Ook de landingspagina voor jullie Google-advertenties.",
+        "aan": true
+      },
+      {
+        "k": "realisaties",
+        "t": "Realisaties",
+        "d": "Afgewerkte projecten als bewijs van kwaliteit. Jullie voegen ze zelf toe.",
+        "aan": true
+      },
+      {
+        "k": "nieuws",
+        "t": "Nieuws en opendeurdagen",
+        "d": "Nieuwe projecten, opendeurdagen en opleveringen. In de vragenlijst: later, eventueel te bekijken.",
+        "aan": true
+      },
+      {
+        "k": "gemeentes",
+        "t": "Pagina per gemeente",
+        "d": "Gevonden worden op 'nieuwbouw + gemeente'. In de vragenlijst: in een latere fase."
+      }
     ],
     "vast": [
-      { "k": "over", "t": "Over ons", "d": "Het familiebedrijf, Jan en Jens, het team en de eigen metsers.", "aan": true },
-      { "k": "contact", "t": "Contact", "d": "Formulier, gegevens, openingsuren en een interactieve kaart.", "aan": true },
-      { "k": "kijkwoning", "t": "Kijkwoning Houthulst", "d": "De kijkwoning in de Zwanestraat, met een formulier voor een bezoek.", "aan": true },
-      { "k": "verkopen", "t": "Eigendom verkopen", "d": "Eerst je huidige woning verkocht. Wat Bossu anders doet dan andere bouwers.", "aan": true },
-      { "k": "vacatures", "t": "Vacatures", "d": "Nu: metser, plus spontaan solliciteren.", "aan": true },
-      { "k": "privacy", "t": "Privacy & cookies", "d": "Wettelijk verplicht, met de BIV-vermeldingen. Altijd mee.", "lock": true },
-      { "k": "faq", "t": "Veelgestelde vragen", "d": "Antwoorden die ook AI-zoekmachines oppikken. In de vragenlijst: later." }
+      {
+        "k": "over",
+        "t": "Over ons",
+        "d": "Het familiebedrijf, Jan en Jens, het team en de eigen metsers.",
+        "aan": true
+      },
+      {
+        "k": "contact",
+        "t": "Contact",
+        "d": "Formulier, gegevens, openingsuren en een interactieve kaart.",
+        "aan": true
+      },
+      {
+        "k": "kijkwoning",
+        "t": "Kijkwoning Houthulst",
+        "d": "De kijkwoning in de Zwanestraat, met een formulier voor een bezoek.",
+        "aan": true
+      },
+      {
+        "k": "verkopen",
+        "t": "Eigendom verkopen",
+        "d": "Eerst je huidige woning verkocht. Wat Bossu anders doet dan andere bouwers.",
+        "aan": true
+      },
+      {
+        "k": "vacatures",
+        "t": "Vacatures",
+        "d": "Nu: metser, plus spontaan solliciteren.",
+        "aan": true
+      },
+      {
+        "k": "privacy",
+        "t": "Privacy & cookies",
+        "d": "Wettelijk verplicht, met de BIV-vermeldingen. Altijd mee.",
+        "lock": true
+      },
+      {
+        "k": "faq",
+        "t": "Veelgestelde vragen",
+        "d": "Antwoorden die ook AI-zoekmachines oppikken. In de vragenlijst: later."
+      }
     ]
   },
   "extras": [
-    { "k": "zabun", "t": "Koppeling met Zabun", "d": "Woningen, projecten en verkocht-labels komen vanzelf op de site. Aanvragen en kijkmomenten gaan terug naar Zabun, met een mail als vangnet. Een jaar opvolging.", "p": 1500, "was": 2400, "lock": true },
-    { "k": "melding", "t": "Melding bij nieuw aanbod", "d": "Bezoekers schrijven zich in en krijgen een bericht bij een nieuwe woning.", "p": 400, "aan": true },
-    { "k": "brochure", "t": "Plannen en lastenboek na naam en e-mail", "d": "Wie plannen downloadt, laat eerst naam en e-mail achter.", "p": 200, "aan": true },
-    { "k": "planner", "t": "Bezoek zelf inplannen", "d": "Zelf een moment kiezen voor de kijkwoning of een bezoekdag. Zonder: aanvragen via het formulier.", "p": 300, "aan": true },
-    { "k": "whatsapp", "t": "WhatsApp-knop en actie-pop-up", "d": "Een WhatsApp-knop op elke pagina en een pop-up voor tijdelijke acties.", "p": 100, "aan": true }
-  ]
+    {
+      "k": "zabun",
+      "t": "Koppeling met Zabun",
+      "d": "Woningen, projecten en verkocht-labels komen vanzelf op de site. Aanvragen en kijkmomenten gaan terug naar Zabun, met een mail als vangnet. Een jaar opvolging.",
+      "p": 1500,
+      "was": 2400,
+      "lock": true
+    },
+    {
+      "k": "melding",
+      "t": "Melding bij nieuw aanbod",
+      "d": "Bezoekers schrijven zich in en krijgen een bericht bij een nieuwe woning.",
+      "p": 400,
+      "aan": true
+    },
+    {
+      "k": "brochure",
+      "t": "Plannen en lastenboek na naam en e-mail",
+      "d": "Wie plannen downloadt, laat eerst naam en e-mail achter.",
+      "p": 200,
+      "aan": true
+    },
+    {
+      "k": "planner",
+      "t": "Bezoek zelf inplannen",
+      "d": "Zelf een moment kiezen voor de kijkwoning of een bezoekdag. Zonder: aanvragen via het formulier.",
+      "p": 300,
+      "aan": true
+    },
+    {
+      "k": "whatsapp",
+      "t": "WhatsApp-knop en actie-pop-up",
+      "d": "Een WhatsApp-knop op elke pagina en een pop-up voor tijdelijke acties.",
+      "p": 100,
+      "aan": true
+    }
+  ],
+  "eigenDesign": "https://luka772.github.io/previews/bouw-bossu-preview/"
 }
