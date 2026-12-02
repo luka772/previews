@@ -77,8 +77,7 @@
     "gemeentes": [
       "Roeselare",
       "Rumbeke",
-      "Izegem",
-      "Hooglede"
+      "Izegem"
     ],
     "cms": [
       {
@@ -155,8 +154,8 @@
     {
       "k": "mail",
       "t": "Mail en domeinnaam verhuizen",
-      "d": "De oude server van 2design gaat uit. We verhuizen de domeinnaam janreyntjens.be en de mailboxen info@ en facturatie@ naar een nieuwe, veilige provider, nemen al jullie oude mails mee en stellen de mail opnieuw in op jullie computer en gsm. Jullie blijven werken zoals nu. De mailboxen zelf kosten apart een klein bedrag per jaar.",
-      "p": 350,
+      "d": "De oude server van 2design gaat uit. We verhuizen de domeinnaam janreyntjens.be en de mailboxen info@ en facturatie@ naar een nieuwe, veilige provider, nemen al jullie oude mails mee en stellen alles opnieuw in op jullie computer en gsm. Jullie blijven in Apple Mail werken zoals nu. Daarna: ± € 6 per maand voor de twee mailboxen.",
+      "p": 300,
       "lock": true
     },
     {
@@ -216,5 +215,6 @@
     "d": "Na de lancering volgen we jullie posities in Google en AI-zoekmachines op en sturen we bij, zodat jullie gevonden worden op 'schilder + gemeente'. Bespreken we na de lancering.",
     "p": "na de lancering",
     "balk": "+ maandelijkse opvolging, te bespreken na de lancering"
-  }
+  },
+  "eigenDesignD": "De richting die jullie mooi vonden: zwart en wit, sierlijke schuine titels en grote rustige beelden."
 }
