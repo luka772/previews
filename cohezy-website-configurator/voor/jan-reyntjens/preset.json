@@ -1,0 +1,220 @@
+{
+  "bedrijf": "Jan Reyntjens",
+  "sector": "schilderwerken",
+  "kleur": "#14151B",
+  "logo": "logo.png",
+  "foto": "hero.jpg",
+  "stijl": "eigen",
+  "open": true,
+  "geenPakketten": true,
+  "fotos": [
+    "hero.jpg",
+    "binnen.jpg",
+    "buiten.jpg",
+    "raam.jpg",
+    "vloer.jpg",
+    "kleur.jpg"
+  ],
+  "tekst": {
+    "titel": [
+      "Met zorg",
+      "geschilderd."
+    ],
+    "sub": "Binnen- en buitenschilderwerken, raamdecoratie en vloerbekleding in Roeselare en omgeving. Van het eerste kleuradvies tot de laatste borstelstreek.",
+    "cta": "Gratis offerte",
+    "navCta": "Vraag een offerte",
+    "menu": [
+      "Diensten",
+      "Realisaties",
+      "Over ons",
+      "Contact"
+    ],
+    "chip": "Gratis offerte en advies",
+    "link": "Bekijk ons werk →",
+    "trust": "Schildersbedrijf in Roeselare",
+    "fcA": [
+      "9 vakspecialisten",
+      "elk in zijn eigen vakgebied"
+    ],
+    "fcB": [
+      "Gratis offerte",
+      "zonder verplichtingen"
+    ],
+    "rev": [
+      "Stationsdreef 36",
+      "Roeselare"
+    ],
+    "badge": "MET ZORG GESCHILDERD ✦ ROESELARE ✦ "
+  },
+  "diensten": [
+    "Binnenschilderwerk",
+    "Buitenschilderwerk",
+    "Raamdecoratie",
+    "Vloerbekleding",
+    "Realisaties",
+    "Over ons"
+  ],
+  "prijzen": {
+    "ontwerp": 1500,
+    "fundament": 750,
+    "cms": 300,
+    "vast": 150,
+    "seo": 300,
+    "aeo": 300,
+    "tracking": 300,
+    "hosting": 8
+  },
+  "vergelijk": {
+    "t": "Voorstel",
+    "p": 7000
+  },
+  "paginas": {
+    "pakket": null,
+    "diensten": 0,
+    "geenDiensten": true,
+    "aeo": true,
+    "tracking": false,
+    "gemeentes": [
+      "Roeselare",
+      "Rumbeke",
+      "Izegem",
+      "Hooglede"
+    ],
+    "cms": [
+      {
+        "k": "realisaties",
+        "t": "Realisaties",
+        "d": "Elk project met foto's (ook voor en na), dienst en gemeente. Jullie voegen zelf nieuwe toe, en de nieuwste verschijnen vanzelf bij 'Recent werk' op de homepagina.",
+        "aan": true
+      },
+      {
+        "k": "gemeentes",
+        "t": "Pagina per gemeente",
+        "d": "Een eigen pagina per gemeente, om gevonden te worden op 'schilder + gemeente'. Vandaag staan jullie voor 'schilders roeselare' op de 41e plaats. Sjabloon € 300 + € 50 per gemeente.",
+        "aan": true,
+        "betaald": true,
+        "perGemeente": 50
+      },
+      {
+        "k": "nieuws",
+        "t": "Nieuws en acties",
+        "d": "Zelf acties en nieuws aankondigen, bijvoorbeeld een actie op raamdecoratie."
+      }
+    ],
+    "vast": [
+      {
+        "k": "binnen",
+        "t": "Binnenschilderwerk",
+        "d": "Klassiek of strak, behang en schildersdoek, verf- en spuittechnieken.",
+        "aan": true
+      },
+      {
+        "k": "buiten",
+        "t": "Buitenschilderwerk",
+        "d": "Gevels en houtwerk, bij nieuwbouw, renovatie en restauratie.",
+        "aan": true
+      },
+      {
+        "k": "raam",
+        "t": "Raamdecoratie",
+        "d": "Gordijnen, shutters, lamellen en schuifpanelen, op maat geplaatst.",
+        "aan": true
+      },
+      {
+        "k": "vloer",
+        "t": "Vloerbekleding",
+        "d": "Linoleum, vinyl, kamerbreed tapijt en traplopers.",
+        "aan": true
+      },
+      {
+        "k": "over",
+        "t": "Over ons",
+        "d": "Jan, het team van negen vakspecialisten en de werkwijze.",
+        "aan": true
+      },
+      {
+        "k": "contact",
+        "t": "Contact en offerte",
+        "d": "Offerteformulier, gegevens en kaart.",
+        "aan": true
+      },
+      {
+        "k": "privacy",
+        "t": "Privacy & cookies",
+        "d": "Wettelijk verplicht, altijd mee.",
+        "lock": true
+      },
+      {
+        "k": "vacatures",
+        "t": "Vacatures",
+        "d": "Een pagina om nieuwe vakmensen aan te trekken."
+      }
+    ]
+  },
+  "extras": [
+    {
+      "k": "mail",
+      "t": "Mail en domeinnaam verhuizen",
+      "d": "De oude server van 2design gaat uit. We verhuizen de domeinnaam janreyntjens.be en de mailboxen info@ en facturatie@ naar een nieuwe, veilige provider, nemen al jullie oude mails mee en stellen de mail opnieuw in op jullie computer en gsm. Jullie blijven werken zoals nu. De mailboxen zelf kosten apart een klein bedrag per jaar.",
+      "p": 350,
+      "lock": true
+    },
+    {
+      "k": "whatsapp",
+      "t": "WhatsApp-knop",
+      "d": "Een WhatsApp-knop op elke pagina, zodat klanten snel een vraag of foto kunnen sturen.",
+      "p": 100
+    }
+  ],
+  "eigenDesign": "https://luka772.github.io/previews/jan-reyntjens-design-2/",
+  "seoScan": {
+    "titel": "Jullie posities in Google (scan van janreyntjens.be, november 2026)",
+    "goed": [],
+    "slecht": [
+      [
+        "schilders roeselare",
+        "41e"
+      ],
+      [
+        "reyntjens",
+        "35e"
+      ]
+    ],
+    "noot": "Zelfs op jullie eigen naam staan jullie vandaag pas op de vierde pagina. Een pagina per gemeente helpt om gevonden te worden waar jullie werken."
+  },
+  "huisstijl": {
+    "naam": "Cormorant + Raleway",
+    "kleurNaam": "zwart #14151B met warme tinten",
+    "h": "'Cormorant Garamond', Georgia, serif",
+    "b": "'Raleway', sans-serif",
+    "fonts": [
+      {
+        "familie": "Cormorant Garamond",
+        "bestand": "cormorant-italic.woff2",
+        "gewicht": "300 700"
+      },
+      {
+        "familie": "Raleway",
+        "bestand": "raleway-300.woff2",
+        "gewicht": 300
+      },
+      {
+        "familie": "Raleway",
+        "bestand": "raleway-400.woff2",
+        "gewicht": 400
+      },
+      {
+        "familie": "Raleway",
+        "bestand": "raleway-600.woff2",
+        "gewicht": "500 700"
+      }
+    ],
+    "verbergStijlen": []
+  },
+  "maand": {
+    "t": "Maandelijkse SEO- en AI-opvolging",
+    "d": "Na de lancering volgen we jullie posities in Google en AI-zoekmachines op en sturen we bij, zodat jullie gevonden worden op 'schilder + gemeente'. Bespreken we na de lancering.",
+    "p": "na de lancering",
+    "balk": "+ maandelijkse opvolging, te bespreken na de lancering"
+  }
+}
