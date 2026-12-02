@@ -217,5 +217,10 @@
     "p": "na de lancering",
     "balk": "+ maandelijkse opvolging, te bespreken na de lancering"
   },
-  "eigenDesignD": "De richting die jullie mooi vonden: zwart en wit, sierlijke schuine titels en grote rustige beelden."
+  "eigenDesignD": "Het ontwerp dat jullie kozen: zwart en wit, sierlijke schuine titels en grote rustige beelden.",
+  "eenOntwerp": true,
+  "grens": {
+    "min": 4500,
+    "max": 6000
+  }
 }
