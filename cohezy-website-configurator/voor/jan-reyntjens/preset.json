@@ -56,12 +56,12 @@
   ],
   "prijzen": {
     "ontwerp": 500,
-    "fundament": 1000,
-    "cms": 350,
-    "vast": 175,
-    "seo": 350,
-    "aeo": 350,
-    "tracking": 350,
+    "fundament": 1250,
+    "cms": 450,
+    "vast": 225,
+    "seo": 450,
+    "aeo": 450,
+    "tracking": 450,
     "hosting": 8
   },
   "vergelijk": {
@@ -90,7 +90,7 @@
       {
         "k": "gemeentes",
         "t": "Pagina per gemeente",
-        "d": "Een eigen pagina per gemeente, om gevonden te worden op 'schilder + gemeente'. Vandaag staan jullie voor 'schilders roeselare' op de 41e plaats. Sjabloon € 350 + € 50 per gemeente.",
+        "d": "Een eigen pagina per gemeente, om gevonden te worden op 'schilder + gemeente'. Vandaag staan jullie voor 'schilders roeselare' op de 41e plaats. Sjabloon € 450 + € 50 per gemeente.",
         "aan": true,
         "betaald": true,
         "perGemeente": 50
@@ -156,14 +156,15 @@
       "k": "mail",
       "t": "Mail en domeinnaam verhuizen",
       "d": "De oude server van 2design gaat uit. We verhuizen de domeinnaam janreyntjens.be en de mailboxen info@ en facturatie@ naar een nieuwe, veilige provider, nemen al jullie oude mails mee en stellen alles opnieuw in op jullie computer en gsm. Jullie blijven in Apple Mail werken zoals nu. Daarna: ± € 6 per maand voor de twee mailboxen.",
-      "p": 350,
+      "p": 500,
       "lock": true
     },
     {
       "k": "whatsapp",
       "t": "WhatsApp-knop",
       "d": "Een WhatsApp-knop op elke pagina, zodat klanten snel een vraag of foto kunnen sturen.",
-      "p": 100
+      "p": 175,
+      "aan": true
     }
   ],
   "eigenDesign": "https://luka772.github.io/previews/jan-reyntjens-design-2/",
