@@ -85,6 +85,7 @@ h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 6px;letter-spacing:-.01em}
 .copy{text-align:center;font-size:11.5px;color:var(--soft);padding:0 16px 30px}
 [hidden]{display:none!important}
 @media (max-width:560px){.stap li{font-size:0}.stap li::before{font-size:13px}.kaart{border-radius:24px;margin:0 10px 40px}.nav .btn{flex:1}}
+.vbs{max-width:440px;margin:0 auto 30px}.vbs p{text-align:center;font-size:14px;color:#757575;margin-top:10px;line-height:1.4}.vbs .vn{cursor:ew-resize}
 </style>
 </head>
 <body>
@@ -93,7 +94,12 @@ h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 6px;letter-spacing:-.01em}
   <span class="pil">Gratis gevelvisualisatie</span>
   <h1>Zie je nieuwe gevel <em>voor je begint.</em></h1>
   <p class="lede">Laad een foto van je woning op, kies je afwerking en kleur, en zie meteen hoe jouw gevel eruit kan zien. Met de voor-en-naschuif.</p>
-  <div class="vb"><figure><img src="voorbeeld-voor.jpg" alt="Woning voor de renovatie"><figcaption>Voor</figcaption></figure><figure><img src="voorbeeld-na.jpg" alt="Dezelfde woning na de renovatie"><figcaption>Na · thermokalei</figcaption></figure><p>Een echt project van Care2Cover in Kortrijk: gevelisolatie met thermokalei.</p></div>
+  <div class="vbs"><div class="vn" id="vbVn" role="slider" aria-label="Schuif tussen voor en na" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+  <img src="voorbeeld-voor.jpg" alt="Woning voor de renovatie">
+  <div class="na"><img src="voorbeeld-na.jpg" alt="Dezelfde woning na de renovatie"></div>
+  <span class="tag tag--v">Voor</span><span class="tag tag--n">Na · thermokalei</span>
+  <div class="lijn"></div><div class="knop">↔</div></div>
+  <p>Een echt project van Care2Cover in Kortrijk: gevelisolatie met thermokalei. Schuif om voor en na te vergelijken.</p></div>
 </section>
 <main class="kaart">
   <ol class="stap" aria-label="Stappen"><li>Renovatie</li><li>Foto</li><li>Afwerking</li><li>E-mail</li><li>Resultaat</li></ol>
@@ -178,6 +184,17 @@ h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 6px;letter-spacing:-.01em}
  var f=new File([b],"gevel.jpg",{type:"image/jpeg"}),dt=new DataTransfer();dt.items.add(f);
  var i=document.getElementById("bestand");i.files=dt.files;i.dispatchEvent(new Event("change",{bubbles:true}));
 }).catch(function(){})})();
+</script>
+<script>
+/* Voorbeeld bovenaan: voor/na-schuif, met een korte beweging als hint. */
+(function(){var v=document.getElementById("vbVn");if(!v)return;var na=v.querySelector(".na"),l=v.querySelector(".lijn"),k=v.querySelector(".knop"),aan=false,raak=false;
+function zet(x){x=Math.max(.02,Math.min(.98,x));na.style.clipPath="inset(0 0 0 "+x*100+"%)";l.style.left=k.style.left=x*100+"%";v.setAttribute("aria-valuenow",Math.round(x*100));v.dataset.x=x}
+function pos(e){var r=v.getBoundingClientRect();zet(((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width)}
+v.addEventListener("pointerdown",function(e){aan=raak=true;v.setPointerCapture(e.pointerId);pos(e)});
+v.addEventListener("pointermove",function(e){if(aan)pos(e)});v.addEventListener("pointerup",function(){aan=false});
+v.addEventListener("keydown",function(e){raak=true;var x=+v.dataset.x||.5;if(e.key==="ArrowLeft")zet(x-.05);if(e.key==="ArrowRight")zet(x+.05)});
+zet(.5);var t0=null;function anim(t){if(raak)return;t0=t0||t;var d=(t-t0)/1000;if(d>3.2){zet(.5);return}zet(.5+.32*Math.sin(d/3.2*Math.PI*2));requestAnimationFrame(anim)}
+if("IntersectionObserver"in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){requestAnimationFrame(anim)},400)}}).observe(v)}})();
 </script>
 </body>
 </html>
