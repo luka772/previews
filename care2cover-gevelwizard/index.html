@@ -47,6 +47,31 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:20px}
 .vis b{display:block;font-weight:500;font-size:19px;margin-top:14px}
 .vis span{display:block;font-size:15px;color:var(--grijs);margin-top:2px}
 .vis a{display:inline-block;margin-top:10px;background:var(--zwart);color:#fff;text-decoration:none;font-weight:500;font-size:16px;border-radius:12px;padding:10px 18px}
+.gm{max-width:1180px;margin:70px auto 0;padding:0 48px;width:100%}
+.gm .kick{display:block;text-align:center;font-size:14px;letter-spacing:3px;color:#757575;font-weight:500}
+.gm h2{text-align:center;font-weight:500;letter-spacing:-1.5px;font-size:clamp(28px,2.8vw,46px);line-height:1.1;margin-top:8px}
+.gm h2 .pil{background:var(--groen);color:var(--donkergroen);border-radius:14px;padding:0 12px 3px}
+.gm .sub{text-align:center;font-size:18px;color:#2c2c2c;margin:12px auto 0;max-width:720px;line-height:1.45}
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.st{background:#fff;border-radius:24px;padding:26px 24px}
+.st .n{width:36px;height:36px;border-radius:50%;background:var(--zwart);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500}
+.st h3{font-weight:500;font-size:22px;letter-spacing:-.5px;margin-top:14px}
+.st p{font-size:16px;line-height:1.45;color:#2c2c2c;margin-top:8px}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.lijst{border-radius:24px;padding:28px 28px 22px}
+.lijst.zeker{background:var(--zwart);color:#fff}
+.lijst.na{background:#fff}
+.lijst h3{font-weight:500;font-size:22px;letter-spacing:-.5px}
+.lijst ul{list-style:none;margin-top:14px}
+.lijst li{font-size:16px;line-height:1.4;padding:10px 0 10px 30px;position:relative;border-top:1px solid rgba(128,128,128,.25)}
+.lijst li::before{content:"";position:absolute;left:4px;top:16px;width:12px;height:12px;border-radius:50%}
+.zeker li::before{background:var(--groen)}
+.na li::before{background:#e0a23b}
+.lijst li b{font-weight:500}
+.lead{margin-top:18px;background:var(--groen);color:var(--donkergroen);border-radius:24px;padding:26px 30px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lead b{font-weight:500;font-size:24px;letter-spacing:-.5px;max-width:620px;line-height:1.25}
+.lead span{font-size:16px;max-width:380px;line-height:1.4}
+@media (max-width:900px){.stappen,.twee{grid-template-columns:1fr}.gm{padding:0 20px}}
 @media (max-width:900px){main{grid-template-columns:1fr}.pijl{transform:rotate(90deg);padding:12px 0}.tel{width:260px}.kaart{width:100%;max-width:360px}}
 </style></head><body>
 <header><img src="bron/assets/logo.svg" alt="Care2Cover"><span>GEVELWIZARD</span></header>
@@ -92,6 +117,33 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:20px}
     <div class="vis"><img src="Care2Cover-gevelwizard-9x16-stilbeeld.png" alt="Stilbeeld van de advertentie">
       <b>Stilbeeld</b><span>Kalei in kalkwit</span><a href="Care2Cover-gevelwizard-9x16-stilbeeld.png" download>Download beeld</a></div>
   </div>
+</section>
+<section class="gm" id="gevelmeter">
+  <span class="kick">VOLGENDE STAP</span>
+  <h2>De gevelmeter: <span class="pil">echte maten</span> vanaf een adres</h2>
+  <p class="sub">Naast de marketing: de klant tikt zijn adres in en ziet meteen zijn eigen gevel, met de echte maten. Jullie krijgen een aanvraag met breedte, hoogte en m² per gevel, zonder eerst te gaan opmeten.</p>
+  <div class="stappen">
+    <div class="st"><div class="n">1</div><h3>Adres intikken</h3><p>De woning verschijnt met de maten van elke gevel uit een recente 3D-meting, met de datum erbij.</p></div>
+    <div class="st"><div class="n">2</div><h3>Foto's van de woning</h3><p>Met drie foto's van het huis plaatsen we de ramen en deuren precies op de gevel. Zo kennen we ook de netto m².</p></div>
+    <div class="st"><div class="n">3</div><h3>Configureren</h3><p>Daarna kiest de klant spuitkurk of kalei en een kleur, op zijn eigen gevel.</p></div>
+  </div>
+  <div class="twee">
+    <div class="lijst zeker"><h3>Wat we per adres zeker weten</h3><ul>
+      <li><b>Breedte van elke gevel</b>, en of het een voor- of zijgevel is. Tot op minder dan 10 cm.</li>
+      <li><b>Geveloppervlakte per gevel</b> (bruto, ramen en deuren nog niet afgetrokken).</li>
+      <li><b>Hoogtes:</b> laagste hoogte langs de gevel, kroonlijsthoogte en nokhoogte. Recent gemeten, tot op minder dan 10 cm.</li>
+      <li><b>Bouwvorm:</b> vrijstaand, halfopen of rijwoning. Dus ook welke gevels aan de buren grenzen en niet behandeld worden.</li>
+      <li><b>Hoofdgebouw of bijgebouw</b> (garage, veranda): wordt herkend, telt pas mee als de klant het aanklikt.</li>
+      <li><b>Datum van de meting</b> staat erbij, bv. "3D-meting van mei 2025".</li>
+    </ul></div>
+    <div class="lijst na"><h3>Wat we eerlijk "ter plaatse na te meten" noemen</h3><ul>
+      <li><b>Ramen en deuren</b> zitten niet in de meting. De netto m² komt uit de foto's van de klant of een plaatsbezoek.</li>
+      <li><b>Kroonlijsthoogte</b> is de laagste hoogte van de voorgevel, niet de exacte goot of dakrand.</li>
+      <li><b>Een recente aanbouw</b> kan ontbreken. Soms is enkel het hoofdgebouw gekend terwijl de woning groter is.</li>
+      <li><b>Twijfel tonen we altijd.</b> Geen getal zonder dat we het zeker weten.</li>
+    </ul></div>
+  </div>
+  <div class="lead"><b>Elke aanvraag komt binnen met breedte, hoogte en m² per gevel.</b><span>Genoeg voor een eerste prijsindicatie in het gesprek. De definitieve prijs volgt na de foto's of een plaatsbezoek.</span></div>
 </section>
 <footer>Demo voor Care2Cover · december 2026</footer>
 <script>
