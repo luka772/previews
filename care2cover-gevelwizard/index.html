@@ -71,6 +71,15 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:20px}
 .lead{margin-top:18px;background:var(--groen);color:var(--donkergroen);border-radius:24px;padding:26px 30px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .lead b{font-weight:500;font-size:24px;letter-spacing:-.5px;max-width:620px;line-height:1.25}
 .lead span{font-size:16px;max-width:380px;line-height:1.4}
+.fotos{margin-top:18px;background:#fff;border-radius:24px;padding:24px 26px}
+.fotos h3{font-weight:500;font-size:22px;letter-spacing:-.5px}
+.fotos p.uit{font-size:16px;color:#2c2c2c;margin-top:6px;line-height:1.4}
+.frij{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.frij figure{margin:0}
+.frij img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;cursor:grab;background:#eee}
+.frij figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:15px;font-weight:500}
+.frij a{font-size:14px;color:#111;background:#f1e6dd;border-radius:10px;padding:6px 12px;text-decoration:none}
+@media (max-width:900px){.frij{grid-template-columns:1fr}}
 @media (max-width:900px){.stappen,.twee{grid-template-columns:1fr}.gm{padding:0 20px}}
 @media (max-width:900px){main{grid-template-columns:1fr}.pijl{transform:rotate(90deg);padding:12px 0}.tel{width:260px}.kaart{width:100%;max-width:360px}}
 </style></head><body>
@@ -126,6 +135,15 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:20px}
     <div class="st"><div class="n">1</div><h3>Adres intikken</h3><p>De woning verschijnt met de maten van elke gevel uit een recente 3D-meting, met de datum erbij.</p></div>
     <div class="st"><div class="n">2</div><h3>Foto's van de woning</h3><p>Met drie foto's van het huis plaatsen we de ramen en deuren precies op de gevel. Zo kennen we ook de netto m².</p></div>
     <div class="st"><div class="n">3</div><h3>Configureren</h3><p>Daarna kiest de klant spuitkurk of kalei en een kleur, op zijn eigen gevel.</p></div>
+  </div>
+  <div class="fotos" id="fotos-flandriastraat">
+    <h3>Voorbeeld: drie foto's van een woning</h3>
+    <p class="uit">Sleep een foto in de gevelmeter of download ze. Daarna plaatsen we de ramen en deuren op de gevel.</p>
+    <div class="frij">
+      <figure><img src="gevelmeter/flandriastraat-voorgevel.jpg" alt="Voorgevel" draggable="true"><figcaption>Voorgevel <a href="gevelmeter/flandriastraat-voorgevel.jpg" download>Download</a></figcaption></figure>
+      <figure><img src="gevelmeter/flandriastraat-achtergevel.jpg" alt="Achtergevel" draggable="true"><figcaption>Achtergevel <a href="gevelmeter/flandriastraat-achtergevel.jpg" download>Download</a></figcaption></figure>
+      <figure><img src="gevelmeter/flandriastraat-zijgevel-rechts.jpg" alt="Zijgevel rechts" draggable="true"><figcaption>Zijgevel rechts <a href="gevelmeter/flandriastraat-zijgevel-rechts.jpg" download>Download</a></figcaption></figure>
+    </div>
   </div>
   <div class="twee">
     <div class="lijst zeker"><h3>Wat we per adres zeker weten</h3><ul>
