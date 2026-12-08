@@ -38,6 +38,15 @@ main{flex:1;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items
 .dots i{width:8px;height:8px;border-radius:50%;background:#cbbfb5}
 .dots i.op{background:var(--zwart)}
 footer{text-align:center;font-size:13px;color:var(--grijs);padding:20px}
+.visuals{max-width:1100px;margin:48px auto 0;padding:0 48px;width:100%}
+.visuals h2{font-weight:500;letter-spacing:-1px;font-size:clamp(26px,2.4vw,38px);text-align:center}
+.visuals p.sub{text-align:center;color:#2c2c2c;font-size:17px;margin-top:6px}
+.vrij{display:flex;gap:40px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.vis{width:300px;text-align:center}
+.vis video,.vis img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;display:block;box-shadow:0 20px 44px rgba(0,0,0,.18);background:#111}
+.vis b{display:block;font-weight:500;font-size:19px;margin-top:14px}
+.vis span{display:block;font-size:15px;color:var(--grijs);margin-top:2px}
+.vis a{display:inline-block;margin-top:10px;background:var(--zwart);color:#fff;text-decoration:none;font-weight:500;font-size:16px;border-radius:12px;padding:10px 18px}
 @media (max-width:900px){main{grid-template-columns:1fr}.pijl{transform:rotate(90deg);padding:12px 0}.tel{width:260px}.kaart{width:100%;max-width:360px}}
 </style></head><body>
 <header><img src="bron/assets/logo.svg" alt="Care2Cover"><span>GEVELWIZARD</span></header>
@@ -74,6 +83,16 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:20px}
     </div>
   </section>
 </main>
+<section class="visuals">
+  <h2>De advertentievisuals</h2>
+  <p class="sub">Formaat 9x16, voor Reels en Stories.</p>
+  <div class="vrij">
+    <div class="vis"><video src="Care2Cover-gevelwizard-9x16.mp4" autoplay muted loop playsinline controls></video>
+      <b>Video</b><span>9,6 seconden, loopt rond</span><a href="Care2Cover-gevelwizard-9x16.mp4" download>Download video</a></div>
+    <div class="vis"><img src="Care2Cover-gevelwizard-9x16-stilbeeld.png" alt="Stilbeeld van de advertentie">
+      <b>Stilbeeld</b><span>Kalei in kalkwit</span><a href="Care2Cover-gevelwizard-9x16-stilbeeld.png" download>Download beeld</a></div>
+  </div>
+</section>
 <footer>Demo voor Care2Cover · december 2026</footer>
 <script>
 const imgs=[...document.querySelectorAll('#wiz img')],dots=[...document.querySelectorAll('#dots i')];let k=0;
