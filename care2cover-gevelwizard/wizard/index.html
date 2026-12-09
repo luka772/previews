@@ -196,5 +196,11 @@ v.addEventListener("keydown",function(e){raak=true;var x=+v.dataset.x||.5;if(e.k
 zet(.5);var t0=null;function anim(t){if(raak)return;t0=t0||t;var d=(t-t0)/1000;if(d>3.2){zet(.5);return}zet(.5+.32*Math.sin(d/3.2*Math.PI*2));requestAnimationFrame(anim)}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){requestAnimationFrame(anim)},400)}}).observe(v)}})();
 </script>
+<script>
+/* Demo: voor de demofoto tonen we voor deze keuzes een fotorealistisch voorbeeld. */
+(function(){var M={"kalei:wit":"na/kalei-wit.jpg","kalei:zand":"na/kalei-zand.jpg","spuitkurk:greige":"na/spuitkurk-greige.jpg","spuitkurk:antraciet":"na/spuitkurk-antraciet.jpg"};
+setInterval(function(){var W=window.GV_WIZ;if(!W)return;var st=W.st;if(st.stap!==4||!st.demo||st.soort==="reinigen"||st.iso)return;
+var u=M[st.afw+":"+st.kleur];if(!u)return;var na=document.getElementById("vnNa");if(na&&na.getAttribute("src")!==u){na.src=u;st.beeld=u;var d=document.getElementById("download");if(d)d.href=u;var t=document.getElementById("testTag");if(t)t.hidden=true}},250)})();
+</script>
 </body>
 </html>
