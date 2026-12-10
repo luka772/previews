@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Care2Cover – voorstel 11/12</title>
+<style>
+@font-face{font-family:GS;src:url(../bron/assets/gs-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:GS;src:url(../bron/assets/gs-500.woff2) format("woff2");font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--beige:#f1e6dd;--zwart:#111;--groen:#2dc864;--dg:#0f2b19;--grijs:#757575;--lijn:#e2d5ca}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--beige);font-family:GS,sans-serif;color:var(--zwart);line-height:1.4}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:9;background:rgba(241,230,221,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:22px;padding:12px 40px;border-bottom:1px solid var(--lijn)}
+nav img{height:28px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:16px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+nav a b{width:26px;height:26px;border-radius:50%;background:var(--zwart);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+section{max-width:1240px;margin:0 auto;padding:34px 40px 18px}
+.kick{font-size:13px;letter-spacing:3px;color:var(--grijs);font-weight:500}
+h1,h2{font-weight:500;letter-spacing:-1.5px;line-height:1.1}
+h1{font-size:clamp(30px,3.4vw,48px);margin-top:6px}
+h2{font-size:clamp(26px,2.8vw,40px);margin-top:4px}
+h3{font-weight:500;font-size:20px;letter-spacing:-.4px}
+.pil{background:var(--groen);color:var(--dg);border-radius:14px;padding:0 12px 3px}
+.sub{color:#2c2c2c;font-size:17px;margin-top:8px;max-width:760px}
+.rij{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:20px;align-items:start}
+video{width:100%;display:block;border-radius:18px;background:#111}
+.kaart{background:#fff;border-radius:22px;padding:24px}
+.kaart.zw{background:var(--zwart);color:#fff}
+ul.p{list-style:none;margin:12px 0 0}
+ul.p li{padding:8px 0 8px 26px;position:relative;border-top:1px solid var(--lijn);font-size:16px}
+.zw ul.p li{border-color:#2c2c2c}
+ul.p li::before{content:"";position:absolute;left:3px;top:15px;width:11px;height:11px;border-radius:50%;background:var(--groen)}
+.knop{display:inline-block;margin-top:16px;background:var(--groen);color:var(--dg);text-decoration:none;font-weight:500;font-size:17px;border-radius:14px;padding:13px 20px}
+.knop.wit{background:#fff;color:var(--zwart);margin-left:8px}
+.klein{font-size:14px;color:var(--grijs);margin-top:10px}
+.bezig{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:30px;padding:8px 16px;font-weight:500;font-size:15px;margin-top:14px}
+.bezig i{width:10px;height:10px;border-radius:50%;background:#f0a92b;box-shadow:0 0 0 4px rgba(240,169,43,.2)}
+/* marketing */
+.kolommen{display:grid;grid-template-columns:2fr 3fr;gap:26px;margin-top:20px}
+.kol h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font-size:12px;letter-spacing:1.5px;border-radius:20px;padding:4px 10px;font-weight:500}
+.tag.c{background:var(--groen);color:var(--dg)}.tag.r{background:#1f2a44;color:#fff}
+.vids{display:grid;gap:14px}
+.vids.c2{grid-template-columns:repeat(2,1fr)}.vids.c3{grid-template-columns:repeat(3,1fr)}
+.vid video{aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.vid b{display:block;font-weight:500;font-size:15px;margin-top:8px}
+.vid span{display:block;font-size:13px;color:var(--grijs)}
+.hooks{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start;background:#fff;border-radius:22px;padding:22px 24px}
+.hrij{display:grid;grid-template-columns:140px repeat(3,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--lijn)}
+.hrij:first-of-type{border-top:0}
+.hrij img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block}
+.hrij .naam b{display:block;font-weight:500}.hrij .naam span{font-size:13px;color:var(--grijs)}
+.hkop{display:grid;grid-template-columns:140px repeat(3,1fr);gap:10px;font-size:13px;color:var(--grijs);letter-spacing:1px}
+.hgroep{font-size:13px;letter-spacing:2px;font-weight:500;margin-top:14px}
+.hooks>h3,.hooks>p{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#fff;border-radius:22px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:12px 16px;vertical-align:top;border-top:1px solid var(--lijn)}
+th{background:var(--zwart);color:#fff;font-weight:500;font-size:13px;letter-spacing:1px}
+td:first-child{font-weight:500;width:16%}
+td.k{background:#eafaf0}
+.voorstel{display:grid;grid-template-columns:280px 1fr;gap:28px;margin-top:20px;align-items:start}
+.voorstel video{aspect-ratio:9/16;border-radius:22px}
+footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
+@media (max-width:900px){
+ nav{padding:10px 16px;gap:12px;overflow-x:auto}nav a span{display:none}nav img{height:24px}
+ section{padding:26px 16px 12px}
+ .rij,.kolommen,.voorstel{grid-template-columns:1fr}
+ .vids.c3{grid-template-columns:repeat(3,1fr);gap:8px}.vids.c2{gap:8px}
+ .hooks{grid-template-columns:1fr}.hrij,.hkop{grid-template-columns:90px repeat(3,1fr);gap:6px}
+ table{display:block;overflow-x:auto}
+ .voorstel video{max-width:280px;margin:0 auto}
+ table{font-size:13px}th,td{padding:9px 8px}
+ .knop.wit{margin-left:0}
+}
+</style></head><body>
+<nav><img src="../bron/assets/logo.svg" alt="Care2Cover">
+  <a href="#offerte"><b>1</b><span>Offertetool</span></a>
+  <a href="#configurator"><b>2</b><span>Configurator</span></a>
+  <a href="#marketing"><b>3</b><span>Marketing</span></a>
+</nav>
+
+<section id="offerte">
+  <span class="kick">1 · OFFERTETOOL</span>
+  <h1>Van adres tot offerte, <span class="pil">zonder eerst te meten</span></h1>
+  <div class="rij">
+    <video src="media/offertetool-film.mp4" poster="media/offertetool-film.jpg" controls playsinline preload="metadata"></video>
+    <div class="kaart zw">
+      <h3>Wat de tool doet</h3>
+      <ul class="p">
+        <li><b>Adres intikken:</b> de woning en de maten van de gevel staan er meteen, uit een recente 3D-meting.</li>
+        <li><b>Eén foto:</b> elk raam en elke deur op maat, dus ook de netto m².</li>
+        <li><b>Offerte met jullie eigen prijzen</b>, in jullie huisstijl, klaar als pdf.</li>
+        <li>Twijfel tonen we altijd: "ter plaatse na te meten".</li>
+      </ul>
+      <a class="knop" href="https://poortbuilder.be/demo/care2cover-v2ih/" target="_blank" rel="noopener">Open de tool →</a>
+      <p class="klein" style="color:#aaa">Voorbeeld in de film: Rumbeeksesteenweg 448, Roeselare.</p>
+    </div>
+  </div>
+</section>
+
+<section id="configurator">
+  <span class="kick">2 · CONFIGURATOR</span>
+  <h2>De klant ziet <span class="pil">zijn eigen gevel</span> in een nieuwe afwerking</h2>
+  <div class="rij">
+    <video src="media/configurator.mp4" poster="media/configurator.jpg" controls muted loop playsinline preload="metadata"></video>
+    <div class="kaart">
+      <h3>Zo wordt jouw huis</h3>
+      <ul class="p">
+        <li>Spuitkurk, kalei, crepi of steenstrips, in jullie kleuren.</li>
+        <li>Ook de ramen: zoals nu, wit, antraciet, zwart of hout.</li>
+        <li>Schuif tussen voor en na, op de eigen foto van de klant.</li>
+      </ul>
+      <span class="bezig"><i></i>We werken hier verder aan</span>
+    </div>
+  </div>
+</section>
+
+<section id="marketing">
+  <span class="kick">3 · MARKETING</span>
+  <h2>Jullie advertenties <span class="pil">naast</span> die van Recotex</h2>
+  <p class="sub">Jullie video's zijn sterk gemaakt: echte mensen, humor, een herkenbare situatie. Het verschil zit vooral in de eerste seconden.</p>
+
+  <div class="kolommen">
+    <div class="kol"><h3><span class="tag c">CARE2COVER</span>nu actief</h3>
+      <div class="vids c2">
+        <div class="vid"><video src="media/c2c-a.mp4" poster="media/c2c-a.jpg" controls playsinline preload="none"></video><b>De vogel</b><span>46 s · sinds 29/05</span></div>
+        <div class="vid"><video src="media/c2c-b.mp4" poster="media/c2c-b.jpg" controls playsinline preload="none"></video><b>De barbecue</b><span>41 s · sinds 02/06</span></div>
+      </div></div>
+    <div class="kol"><h3><span class="tag r">RECOTEX</span>nu actief</h3>
+      <div class="vids c3">
+        <div class="vid"><video src="../recotex/recotex-2026-09-03-gevelrenovatie.mp4" poster="../recotex/recotex-2026-09-03-gevelrenovatie.jpg" controls playsinline preload="none"></video><b>Wat kost het?</b><span>20 s · sinds 03/09</span></div>
+        <div class="vid"><video src="../recotex/recotex-2026-10-17-isoleren.mp4" poster="../recotex/recotex-2026-10-17-isoleren.jpg" controls playsinline preload="none"></video><b>Dak én gevel</b><span>34 s · sinds 17/10</span></div>
+        <div class="vid"><video src="../recotex/recotex-2026-05-19-gevelwizard.mp4" poster="../recotex/recotex-2026-05-19-gevelwizard.jpg" controls loop playsinline preload="none"></video><b>Gevelwizard</b><span>5 s · sinds 19/05</span></div>
+      </div></div>
+  </div>
+
+  <div class="hooks">
+    <h3>De eerste 3 seconden, naast elkaar</h3>
+    <p class="klein" style="margin-top:4px">Daar beslist de kijker of hij blijft kijken of verder scrolt.</p>
+    <div><div class="hgroep">CARE2COVER</div>
+    <div class="hkop"><span></span><span>0,5 s</span><span>1,5 s</span><span>2,5 s</span></div>
+    <div class="hrij"><div class="naam"><b>De vogel</b><span>gras maaien, nog geen gevel of dak</span></div><img src="media/h-c2c-a-0.5.jpg" alt=""><img src="media/h-c2c-a-1.5.jpg" alt=""><img src="media/h-c2c-a-2.5.jpg" alt=""></div>
+    <div class="hrij"><div class="naam"><b>De barbecue</b><span>worsten, gevel pas vanaf ±9 s</span></div><img src="media/h-c2c-b-0.5.jpg" alt=""><img src="media/h-c2c-b-1.5.jpg" alt=""><img src="media/h-c2c-b-2.5.jpg" alt=""></div>
+    </div><div><div class="hgroep">RECOTEX</div><div class="hkop"><span></span><span>0,5 s</span><span>1,5 s</span><span>2,5 s</span></div>
+    <div class="hrij"><div class="naam"><b>Wat kost het?</b><span>vraag + werf vanaf de 1e seconde</span></div><img src="media/h-rx-reno-0.5.jpg" alt=""><img src="media/h-rx-reno-1.5.jpg" alt=""><img src="media/h-rx-reno-2.5.jpg" alt=""></div>
+    <div class="hrij"><div class="naam"><b>Dak én gevel</b><span>stelling en drone, grote woorden</span></div><img src="media/h-rx-iso-0.5.jpg" alt=""><img src="media/h-rx-iso-1.5.jpg" alt=""><img src="media/h-rx-iso-2.5.jpg" alt=""></div>
+    <div class="hrij"><div class="naam"><b>Gevelwizard</b><span>tool en voor/na meteen in beeld</span></div><img src="media/h-rx-wiz-0.5.jpg" alt=""><img src="media/h-rx-wiz-1.5.jpg" alt=""><img src="media/h-rx-wiz-2.5.jpg" alt=""></div>
+  </div></div>
+
+  <table>
+    <thead><tr><th>PUNT</th><th>CARE2COVER NU</th><th>RECOTEX</th><th>KANS VOOR JULLIE</th></tr></thead>
+    <tbody>
+      <tr><td>Hook</td><td>Een verhaal dat rustig opbouwt; het onderwerp (gevel, dak) komt pas na enkele seconden.</td><td>Binnen 1 seconde de vraag die de kijker zelf heeft: "Hoeveel kost gevelrenovatie nu eigenlijk?"</td><td class="k">Start met de vraag of het resultaat, en laat het verhaal daarna volgen.</td></tr>
+      <tr><td>Tekst op beeld</td><td>Kleine ondertitels, onderaan of in het midden.</td><td>Grote, dikke woorden, één per keer, midden in beeld.</td><td class="k">Grote woorden: ook zonder geluid te volgen (de meesten kijken zonder).</td></tr>
+      <tr><td>Gevel in beeld</td><td>Vogel: geen voor/na. Barbecue: nieuwe gevel vanaf ±9 s.</td><td>Werf met stelling of de tool vanaf de 1e seconde.</td><td class="k">Laat het werk zien: voor/na, stelling, afgewerkte gevel.</td></tr>
+      <tr><td>Tempo en lengte</td><td>41 tot 46 seconden, rustig gemonteerd.</td><td>5, 20 en 34 seconden, snelle shots.</td><td class="k">Korte versie (10 tot 20 s) naast de lange.</td></tr>
+      <tr><td>Mensen</td><td>Acteurs in herkenbare scènes: sterk en sympathiek.</td><td>Altijd dezelfde vrouw, op de werf, recht in de camera.</td><td class="k">Een vast gezicht van Care2Cover op de werf bouwt vertrouwen.</td></tr>
+      <tr><td>Afsluiter</td><td>Gratis offerte, website en telefoon aan het einde.</td><td>Gratis tool op de website: "zie het op je eigen gevel".</td><td class="k">Een tool als reden om te klikken: laagdrempeliger dan een offerte.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="voorstel">
+    <video src="../Care2Cover-gevelwizard-9x16.mp4" poster="../Care2Cover-gevelwizard-9x16-stilbeeld.png" controls muted loop playsinline preload="metadata"></video>
+    <div class="kaart zw">
+      <span class="kick" style="color:#aaa">ONS VOORSTEL</span>
+      <h2 style="color:#fff">Hook in 1 seconde, <span class="pil">jullie tool</span> als reden om te klikken</h2>
+      <ul class="p">
+        <li><b>Gevelwizard-ad</b> (9x16, hiernaast): kalei of spuitkurk op een echte gevel, voor/na meteen in beeld.</li>
+        <li><b>Korte versies</b> van jullie bestaande video's: de gevel en de vraag in de eerste seconde, grote woorden op beeld.</li>
+        <li><b>Werfvideo's</b> met een vast gezicht van Care2Cover: voor, tijdens en na.</li>
+        <li>Alles leidt naar <b>de gevelwizard en de offertetool</b>, en elke aanvraag komt binnen met maten en keuze.</li>
+      </ul>
+      <a class="knop" href="../wizard/" target="_blank" rel="noopener">Probeer de gevelwizard →</a><a class="knop wit" href="../recotex/" target="_blank" rel="noopener">Alle Recotex-ads</a>
+    </div>
+  </div>
+</section>
+<footer>Care2Cover · december 2026</footer>
+<script>
+// maar één video tegelijk laten spelen
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.muted)o.pause()})));
+</script>
+</body></html>
