@@ -203,21 +203,35 @@ setInterval(function(){var W=window.GV_WIZ;if(!W)return;var st=W.st;if(st.stap!=
 var u=M[st.afw+":"+st.kleur];if(!u)return;var na=document.getElementById("vnNa");if(na&&na.getAttribute("src")!==u){na.src=u;st.beeld=u;var d=document.getElementById("download");if(d)d.href=u;var t=document.getElementById("testTag");if(t)t.hidden=true}},250)})();
 </script>
 <style>
-#kleur.real{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
-#kleur.real button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px;border-radius:14px;text-align:left;font-size:13px;line-height:1.2}
+#kleur.real{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+#kleur.real button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px;border-radius:14px;text-align:left;font-size:13px;line-height:1.2;position:relative}
 #kleur.real button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-#kleur.real button i{display:none}
+#kleur.real button i:not(.zoom){display:none}
+#kleur.real button .zoom{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:rgba(17,17,17,.7);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-style:normal}
 .realkop{font-size:13px;letter-spacing:1px;color:#757575;margin:2px 0 8px;font-weight:500}
+#matBox{position:fixed;inset:0;z-index:9999;background:rgba(17,17,17,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+#matBox[hidden]{display:none}
+#matBox .in{background:#fff;border-radius:22px;padding:16px;max-width:1100px;width:100%;max-height:94vh;overflow:auto}
+#matBox .twee{display:grid;grid-template-columns:1fr 1.33fr;gap:12px}
+#matBox img{width:100%;border-radius:14px;display:block}
+#matBox .kop{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:18px;font-weight:600}
+#matBox .kop small{display:block;font-size:12px;letter-spacing:1px;color:#757575;font-weight:500}
+#matBox button{border:0;background:#111;color:#fff;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
+@media(max-width:700px){#matBox .twee{grid-template-columns:1fr}}
 </style>
+<div id="matBox" hidden><div class="in"><div class="kop"><div><small>MATERIAALKEUZE</small><span id="matTitel"></span></div><button type="button" id="matSluit">Sluiten</button></div><div class="twee"><img id="matClose" alt=""><img id="matHuis" alt=""></div></div></div>
 <script>
-(function(){const R={crepi:{wit:'crepi-wit',gebroken:'crepi-gebroken',ivoor:'crepi-ivoor',zand:'crepi-zand',steengrijs:'crepi-steengrijs'},kalei:{wit:'kalei-wit',zand:'kalei-zand'},spuitkurk:{wit:'spuitkurk-wit',greige:'spuitkurk-greige',grijs:'spuitkurk-grijs'},steenstrips:{rood:'steenstrips-rood',wit:'steenstrips-wit'}};
-function pas(){const k=document.getElementById('kleur');if(!k)return;const st=window.GV_WIZ&&GV_WIZ.st;const afw=st&&st.afw;const m=R[afw];
-if(!m){k.classList.remove('real');k.querySelectorAll('button').forEach(b=>b.hidden=false);kop(false);return}
-k.classList.add('real');kop(true);let opVerborgen=false;
-k.querySelectorAll('button').forEach(b=>{const f=m[b.dataset.v];if(!f){b.hidden=true;if(b.classList.contains('is-op'))opVerborgen=true;return}
- if(!b.querySelector('img')){const im=new Image();im.src='real/'+f+'.jpg';im.alt='';im.loading='lazy';b.prepend(im)}});
-if(opVerborgen){const e=k.querySelector('button:not([hidden])');if(e)e.click()}}
-function kop(aan){const k=document.getElementById('kleur');let h=document.getElementById('realkop');if(aan&&!h){h=document.createElement('div');h.id='realkop';h.className='realkop';h.textContent='ZO DEDEN WE HET AL · KIES JE KLEUR';k.parentNode.insertBefore(h,k)}if(h)h.hidden=!aan}
+(function(){const A={crepi:'Crepi',kalei:'Kalei',spuitkurk:'Spuitkurk',steenstrips:'Steenstrips'};
+const box=document.getElementById('matBox');
+function open(afw,k,naam){document.getElementById('matTitel').textContent=A[afw]+' · '+naam;document.getElementById('matClose').src='mat/'+afw+'-'+k+'-groot.jpg';document.getElementById('matHuis').src='huis/'+afw+'-'+k+'.jpg';box.hidden=false}
+box.addEventListener('click',e=>{if(e.target===box||e.target.id==='matSluit')box.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
+function pas(){const k=document.getElementById('kleur');if(!k)return;const st=window.GV_WIZ&&GV_WIZ.st;const afw=st&&st.afw;
+if(!A[afw]||(st&&st.soort==='reinigen')){k.classList.remove('real');kop(false);return}
+k.classList.add('real');kop(true);
+k.querySelectorAll('button').forEach(b=>{if(b.querySelector('img'))return;const nm=b.textContent.trim();const im=new Image();im.src='mat/'+afw+'-'+b.dataset.v+'.jpg';im.alt='';im.loading='lazy';b.prepend(im);const z=document.createElement('i');z.className='zoom';z.textContent='⤢';b.appendChild(z);
+ b.addEventListener('click',()=>open(afw,b.dataset.v,nm))})}
+function kop(aan){const k=document.getElementById('kleur');let h=document.getElementById('realkop');if(aan&&!h){h=document.createElement('div');h.id='realkop';h.className='realkop';h.textContent='MATERIAALKEUZE · TIK OM TE VERGROTEN';k.parentNode.insertBefore(h,k)}if(h)h.hidden=!aan}
 const k=document.getElementById('kleur');if(k){new MutationObserver(()=>{clearTimeout(window.__rt);window.__rt=setTimeout(pas,0)}).observe(k,{childList:true})}pas();})();
 </script>
 </body>
