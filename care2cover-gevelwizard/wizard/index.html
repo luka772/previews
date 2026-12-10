@@ -202,5 +202,23 @@ if("IntersectionObserver"in window){new IntersectionObserver(function(es,o){if(e
 setInterval(function(){var W=window.GV_WIZ;if(!W)return;var st=W.st;if(st.stap!==4||!st.demo||st.soort==="reinigen"||st.iso)return;
 var u=M[st.afw+":"+st.kleur];if(!u)return;var na=document.getElementById("vnNa");if(na&&na.getAttribute("src")!==u){na.src=u;st.beeld=u;var d=document.getElementById("download");if(d)d.href=u;var t=document.getElementById("testTag");if(t)t.hidden=true}},250)})();
 </script>
+<style>
+#kleur.real{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+#kleur.real button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px;border-radius:14px;text-align:left;font-size:13px;line-height:1.2}
+#kleur.real button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+#kleur.real button i{display:none}
+.realkop{font-size:13px;letter-spacing:1px;color:#757575;margin:2px 0 8px;font-weight:500}
+</style>
+<script>
+(function(){const R={crepi:{wit:'crepi-wit',gebroken:'crepi-gebroken',ivoor:'crepi-ivoor',zand:'crepi-zand',steengrijs:'crepi-steengrijs'},kalei:{wit:'kalei-wit',zand:'kalei-zand'},spuitkurk:{wit:'spuitkurk-wit',greige:'spuitkurk-greige',grijs:'spuitkurk-grijs'},steenstrips:{rood:'steenstrips-rood',wit:'steenstrips-wit'}};
+function pas(){const k=document.getElementById('kleur');if(!k)return;const st=window.GV_WIZ&&GV_WIZ.st;const afw=st&&st.afw;const m=R[afw];
+if(!m){k.classList.remove('real');k.querySelectorAll('button').forEach(b=>b.hidden=false);kop(false);return}
+k.classList.add('real');kop(true);let opVerborgen=false;
+k.querySelectorAll('button').forEach(b=>{const f=m[b.dataset.v];if(!f){b.hidden=true;if(b.classList.contains('is-op'))opVerborgen=true;return}
+ if(!b.querySelector('img')){const im=new Image();im.src='real/'+f+'.jpg';im.alt='';im.loading='lazy';b.prepend(im)}});
+if(opVerborgen){const e=k.querySelector('button:not([hidden])');if(e)e.click()}}
+function kop(aan){const k=document.getElementById('kleur');let h=document.getElementById('realkop');if(aan&&!h){h=document.createElement('div');h.id='realkop';h.className='realkop';h.textContent='ZO DEDEN WE HET AL · KIES JE KLEUR';k.parentNode.insertBefore(h,k)}if(h)h.hidden=!aan}
+const k=document.getElementById('kleur');if(k){new MutationObserver(()=>{clearTimeout(window.__rt);window.__rt=setTimeout(pas,0)}).observe(k,{childList:true})}pas();})();
+</script>
 </body>
 </html>
