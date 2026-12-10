@@ -87,6 +87,32 @@ h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 6px;letter-spacing:-.01em}
 @media (max-width:560px){.stap li{font-size:0}.stap li::before{font-size:13px}.kaart{border-radius:24px;margin:0 10px 40px}.nav .btn{flex:1}}
 .vbs{max-width:440px;margin:0 auto 30px}.vbs p{text-align:center;font-size:14px;color:#757575;margin-top:10px;line-height:1.4}.vbs .vn{cursor:ew-resize}
 </style>
+<style id="compact">
+@media (min-width:1000px){
+ body{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,800px);column-gap:36px;justify-content:center;align-items:start;padding:0 24px 20px}
+ body>*{grid-column:1/-1}
+ body>.hero{grid-column:1;text-align:left;position:sticky;top:10px;padding:0;margin:0;max-width:none}
+ body>.kaart{grid-column:2;margin:0 0 24px;padding:22px 26px;max-width:none}
+ .top{padding:12px 0}
+ .hero h1{font-size:32px;line-height:1.1;margin:10px 0 8px}
+ .hero .lede{font-size:15px;margin:0 0 12px;max-width:none}
+ .vbs{max-width:none;width:min(100%,calc((100vh - 290px)*.8));margin:0}
+ .vbs p{text-align:left;font-size:13px;margin-top:6px}
+ .stap{margin-bottom:14px}
+ .kaart h2{font-size:24px}
+ .kaart .sub{margin-bottom:12px;font-size:14.5px}
+ .keus{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+ .k{padding:10px;border-radius:16px}
+ .k img{aspect-ratio:2/1;border-radius:10px}
+ .k b,.k strong{font-size:16px}
+ .k span{font-size:13px;line-height:1.35}
+ #kleur.real{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:7px!important}
+ #kleur.real button{font-size:12px;padding:5px}
+ .kaart .vn{max-height:calc(100vh - 300px);aspect-ratio:auto}
+ .kaart .vn img{object-fit:contain}
+}
+@media (max-width:999px){.vbs{max-width:300px}.hero h1{font-size:28px}}
+</style>
 </head>
 <body>
 <header class="top"><img src="logo.svg" alt="Care2Cover"></header>
