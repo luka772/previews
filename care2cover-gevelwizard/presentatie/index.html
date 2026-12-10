@@ -79,6 +79,15 @@ td.k{background:#eafaf0}
 .reviews h3{font-size:24px;margin:6px 0 10px}.reviews p{font-size:16px}
 .reviews .wa{background:#fff;color:var(--zwart)}
 .wa ol{margin:4px 0 0 20px;font-size:16px}.wa li{padding:5px 0}
+.pakket{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.pk{background:#fff;border-radius:18px;padding:18px 20px}.pk.top{background:var(--groen);color:var(--dg)}
+.pk span{display:block;font-size:13px;letter-spacing:2px;font-weight:500;text-transform:uppercase}
+.pk b{display:block;font-weight:500;font-size:30px;letter-spacing:-1px;margin:4px 0}.pk i{font-style:normal;font-size:15px}
+.pakket .klein{grid-column:1/-1;margin-top:0}
+.staan{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.staan>div{border-radius:22px;padding:24px}.st-goed{background:#fff}.st-weg{background:var(--zwart);color:#fff}
+.staan ul{list-style:none;margin:10px 0 12px}.staan li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--lijn);font-size:16px}
+.st-weg li{border-color:#2c2c2c}.st-goed li b{color:#14853d;font-weight:500}.st-weg li b{font-weight:500}
 footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 @media (max-width:900px){
  nav{padding:10px 16px;gap:12px;overflow-x:auto}nav a span{display:none}nav img{height:24px}
@@ -90,7 +99,7 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 
  table{font-size:13px}th,td{padding:9px 8px}
  .knop.wit{margin-left:0}
- .brug,.ketting,.drie,.reviews{grid-template-columns:1fr}.brug .pijl,.ketting i{transform:rotate(90deg)}
+ .brug,.ketting,.drie,.reviews{grid-template-columns:1fr}.pakket{grid-template-columns:1fr 1fr}.staan{grid-template-columns:1fr}.brug .pijl,.ketting i{transform:rotate(90deg)}
 }
 </style></head><body>
 <nav><img src="../bron/assets/logo.svg" alt="Care2Cover">
@@ -116,6 +125,13 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
       <a class="knop" href="http://127.0.0.1:8871/?adres=Rumbeeksesteenweg%20448,%208800%20Roeselare" target="_blank" rel="noopener">Open de offertetool →</a>
       <p class="klein" style="color:#aaa">Live demo op de laptop. Testadres: Rumbeeksesteenweg 448, Roeselare.</p>
     </div>
+  </div>
+  <div class="pakket">
+    <div class="pk"><span>Start</span><b>€ 2.450</b><i>65 adressen per jaar</i></div>
+    <div class="pk"><span>Groei</span><b>€ 4.650</b><i>200 adressen per jaar</i></div>
+    <div class="pk top"><span>Scale</span><b>€ 7.450</b><i>450 adressen per jaar</i></div>
+    <div class="pk"><span>Pro</span><b>€ 10.900</b><i>900 adressen per jaar</i></div>
+    <p class="klein">Per jaar, excl. btw. Alle pakketten met de volledige tool: maten van op afstand, foto-meting van ramen en deuren, offerte met eigen prijzen in jullie huisstijl. Opstart en instellen inbegrepen. Ongebruikte adressen vervallen na een jaar; upgraden kan altijd.</p>
   </div>
 </section>
 
@@ -207,8 +223,15 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 
 <section id="gevonden">
   <span class="kick">4 · GEVONDEN WORDEN</span>
-  <h2>Gevonden in Google <span class="pil">én in AI</span></h2>
+  <h2>Waar jullie nu staan, en <span class="pil">gevonden in AI</span></h2>
   <p class="sub">Steeds meer mensen vragen het aan ChatGPT, Gemini of Google zelf: "Wie is de beste voor gevelrenovatie in West-Vlaanderen?" Wie daar genoemd wordt, krijgt de aanvraag.</p>
+  <div class="staan">
+    <div class="st-goed"><span class="kick">WAAR JULLIE GOED STAAN</span><ul><li><span>care2cover</span><b>1e</b></li><li><span>gevelrenovatie Izegem</span><b>1e</b></li><li><span>spuitkurk Izegem</span><b>1e</b></li><li><span>spuitkurk West-Vlaanderen</span><b>3e</b></li><li><span>crepi Roeselare</span><b>3e</b></li><li><span>spuitkurk Roeselare</span><b>4e</b></li><li><span>gevelrenovatie West-Vlaanderen</span><b>12e</b></li><li><span>gevelisolatie Roeselare</span><b>16e</b></li><li><span>spuitkurk prijs</span><b>19e</b></li></ul>
+      <p class="klein">In Izegem en op spuitkurk in de regio staan jullie bovenaan. Dat is een sterke basis.</p></div>
+    <div class="st-weg"><span class="kick" style="color:#aaa">WAAR JULLIE ONZICHTBAAR ZIJN</span><ul><li><span>gevelrenovatie Roeselare</span><b>niet in top 20</b></li><li><span>gevelrenovatie Kortrijk</span><b>niet in top 20</b></li><li><span>gevel kaleien Roeselare</span><b>niet in top 20</b></li><li><span>gevelrenovatie</span><b>niet in top 20</b></li><li><span>spuitkurk</span><b>niet in top 20</b></li><li><span>kalei · gevel kaleien</span><b>niet in top 20</b></li><li><span>crepi gevel</span><b>niet in top 20</b></li><li><span>gevel renoveren prijs</span><b>niet in top 20</b></li></ul>
+      <p class="klein" style="color:#bbb">Op de grote zoekwoorden en in Roeselare en Kortrijk staan nu Revan, Bozica, Cleys, Kijzer en prijsgidsen bovenaan. Daar zit de winst: een pagina per gemeente en per afwerking.</p></div>
+  </div>
+  <p class="klein">Posities in de gewone zoekresultaten van google.be, gecontroleerd op 10 december 2026, zonder persoonlijke zoekgeschiedenis. Recotex staat op geen enkel van deze zoekwoorden in de top 20.</p>
   <div class="drie">
     <div class="kaart"><span class="tag c">SEO</span><h3>Gevonden in Google</h3><ul class="p">
       <li>Pagina's rond wat mensen echt zoeken: "spuitkurk prijs", "gevel kaleien", "gevelrenovatie Roeselare".</li>
