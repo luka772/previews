@@ -58,8 +58,20 @@ th,td{text-align:left;padding:12px 16px;vertical-align:top;border-top:1px solid 
 th{background:var(--zwart);color:#fff;font-weight:500;font-size:13px;letter-spacing:1px}
 td:first-child{font-weight:500;width:16%}
 td.k{background:#eafaf0}
-.voorstel{display:grid;grid-template-columns:280px 1fr;gap:28px;margin-top:20px;align-items:start}
+.voorstel{display:grid;grid-template-columns:560px 1fr;gap:28px;margin-top:20px;align-items:start}
 .voorstel video{aspect-ratio:9/16;border-radius:22px}
+.brug{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:26px}
+.brug>div{background:#fff;border-radius:22px;padding:24px}.brug>div.zw{background:var(--zwart);color:#fff}
+.brug h3{margin:4px 0 8px;font-size:22px}.brug p{font-size:16px}
+.brug .pijl,.ketting i{font-size:40px;color:var(--groen);font-weight:500;font-style:normal;background:none;padding:0;text-align:center}
+.ketting{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:20px}
+.ketting>div{background:#fff;border-radius:22px;padding:22px}.ketting>div.g{background:var(--groen);color:var(--dg)}
+.ketting i{align-self:center}
+.ketting b{width:34px;height:34px;border-radius:50%;background:var(--zwart);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:500}
+.ketting h3{margin:10px 0 6px;font-size:22px}.ketting p{font-size:16px}
+.blad{background:#fff;border-radius:18px;padding:14px;margin:0}.blad img{width:100%;display:block;border-radius:10px}.blad figcaption{font-size:13px;color:var(--grijs);margin-top:8px}
+.naast{display:grid;grid-template-columns:1fr 1fr;gap:14px}.naast figure{margin:0}.naast img,.naast video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block}
+.naast figcaption{font-size:14px;margin-top:8px;line-height:1.35}.naast figcaption b{display:block;font-weight:500;font-size:15px}
 footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 @media (max-width:900px){
  nav{padding:10px 16px;gap:12px;overflow-x:auto}nav a span{display:none}nav img{height:24px}
@@ -68,9 +80,10 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
  .vids.c3{grid-template-columns:repeat(3,1fr);gap:8px}.vids.c2{gap:8px}
  .hooks{grid-template-columns:1fr}.hrij,.hkop{grid-template-columns:90px repeat(3,1fr);gap:6px}
  table{display:block;overflow-x:auto}
- .voorstel video{max-width:280px;margin:0 auto}
+
  table{font-size:13px}th,td{padding:9px 8px}
  .knop.wit{margin-left:0}
+ .brug,.ketting{grid-template-columns:1fr}.brug .pijl,.ketting i{transform:rotate(90deg)}
 }
 </style></head><body>
 <nav><img src="../bron/assets/logo.svg" alt="Care2Cover">
@@ -83,26 +96,26 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
   <span class="kick">1 · OFFERTETOOL</span>
   <h1>Van adres tot offerte, <span class="pil">zonder eerst te meten</span></h1>
   <div class="rij">
-    <video src="media/offertetool-film.mp4" poster="media/offertetool-film.jpg" controls playsinline preload="metadata"></video>
+    <figure class="blad"><img src="media/offerte-448.jpg" alt="Voorbeeldofferte Rumbeeksesteenweg 448"><figcaption>Voorbeeld: Rumbeeksesteenweg 448, Roeselare · spuitkurk · voorbeeldprijzen</figcaption></figure>
     <div class="kaart zw">
-      <h3>Wat de tool doet</h3>
+      <h3>Zo werkt het</h3>
       <ul class="p">
-        <li><b>Adres intikken:</b> de woning en de maten van de gevel staan er meteen, uit een recente 3D-meting.</li>
-        <li><b>Eén foto:</b> elk raam en elke deur op maat, dus ook de netto m².</li>
+        <li><b>Adres intikken:</b> breedte, goothoogte, nokhoogte en m² van de gevel staan er meteen, uit een recente 3D-meting.</li>
+        <li><b>Eén foto van de gevel:</b> elk raam en elke deur op maat, dus ook de netto m², dagkanten en vensterbanken.</li>
         <li><b>Offerte met jullie eigen prijzen</b>, in jullie huisstijl, klaar als pdf.</li>
         <li>Twijfel tonen we altijd: "ter plaatse na te meten".</li>
       </ul>
-      <a class="knop" href="https://poortbuilder.be/demo/care2cover-v2ih/" target="_blank" rel="noopener">Open de tool →</a>
-      <p class="klein" style="color:#aaa">Voorbeeld in de film: Rumbeeksesteenweg 448, Roeselare.</p>
+      <a class="knop" href="http://127.0.0.1:8871/?adres=Rumbeeksesteenweg%20448,%208800%20Roeselare" target="_blank" rel="noopener">Open de offertetool →</a>
+      <p class="klein" style="color:#aaa">Live demo op de laptop. Testadres: Rumbeeksesteenweg 448, Roeselare.</p>
     </div>
   </div>
 </section>
 
 <section id="configurator">
-  <span class="kick">2 · CONFIGURATOR</span>
+  <span class="kick">2 · GEVELCONFIGURATOR</span>
   <h2>De klant ziet <span class="pil">zijn eigen gevel</span> in een nieuwe afwerking</h2>
   <div class="rij">
-    <video src="media/configurator.mp4" poster="media/configurator.jpg" controls muted loop playsinline preload="metadata"></video>
+    <video src="media/offertetool-film.mp4" poster="media/offertetool-film.jpg" controls playsinline preload="metadata"></video>
     <div class="kaart">
       <h3>Zo wordt jouw huis</h3>
       <ul class="p">
@@ -117,8 +130,8 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 
 <section id="marketing">
   <span class="kick">3 · MARKETING</span>
-  <h2>Jullie advertenties <span class="pil">naast</span> die van Recotex</h2>
-  <p class="sub">Jullie video's zijn sterk gemaakt: echte mensen, humor, een herkenbare situatie. Het verschil zit vooral in de eerste seconden.</p>
+  <h2>Rechts haalt <span class="pil">meer aanvragen</span> binnen</h2>
+  <p class="sub">Jullie video's zijn sterk gemaakt: echte mensen, humor, een herkenbare situatie. Toch is die van Recotex (rechts) de betere leadgenerator: de hook zit in de eerste seconde, en de kijker weet meteen waarover het gaat.</p>
 
   <div class="kolommen">
     <div class="kol"><h3><span class="tag c">CARE2COVER</span>nu actief</h3>
@@ -126,7 +139,7 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
         <div class="vid"><video src="media/c2c-a.mp4" poster="media/c2c-a.jpg" controls playsinline preload="none"></video><b>De vogel</b><span>46 s · sinds 29/05</span></div>
         <div class="vid"><video src="media/c2c-b.mp4" poster="media/c2c-b.jpg" controls playsinline preload="none"></video><b>De barbecue</b><span>41 s · sinds 02/06</span></div>
       </div></div>
-    <div class="kol"><h3><span class="tag r">RECOTEX</span>nu actief</h3>
+    <div class="kol"><h3><span class="tag r">RECOTEX</span>betere leadgenerator</h3>
       <div class="vids c3">
         <div class="vid"><video src="../recotex/recotex-2026-09-03-gevelrenovatie.mp4" poster="../recotex/recotex-2026-09-03-gevelrenovatie.jpg" controls playsinline preload="none"></video><b>Wat kost het?</b><span>20 s · sinds 03/09</span></div>
         <div class="vid"><video src="../recotex/recotex-2026-10-17-isoleren.mp4" poster="../recotex/recotex-2026-10-17-isoleren.jpg" controls playsinline preload="none"></video><b>Dak én gevel</b><span>34 s · sinds 17/10</span></div>
@@ -135,7 +148,7 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
   </div>
 
   <div class="hooks">
-    <h3>De eerste 3 seconden, naast elkaar</h3>
+    <h3>De eerste 3 seconden: daar wint rechts</h3>
     <p class="klein" style="margin-top:4px">Daar beslist de kijker of hij blijft kijken of verder scrolt.</p>
     <div><div class="hgroep">CARE2COVER</div>
     <div class="hkop"><span></span><span>0,5 s</span><span>1,5 s</span><span>2,5 s</span></div>
@@ -159,19 +172,40 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
     </tbody>
   </table>
 
+  <div class="brug">
+    <div><span class="kick">MAAR</span><h3>Meer aanvragen alleen is niet genoeg</h3><p>Elke extra aanvraag kost jullie verkopers tijd: bellen, langsgaan, opmeten, rekenen. Meer leads betekent zo ook meer werk, en veel plaatsbezoeken voor niets.</p></div>
+    <div class="pijl">→</div>
+    <div class="zw"><span class="kick" style="color:#aaa">DAAROM</span><h3>Opmeettool + offertetool</h3><p>De maten van de gevel komen van op afstand, de ramen en deuren uit één foto. Jullie maken een offerte met eigen prijzen in een paar minuten en gaan pas langs als de klant echt wil.</p><a class="knop" href="#offerte">Terug naar de offertetool ↑</a></div>
+  </div>
+
   <div class="voorstel">
-    <video src="../Care2Cover-gevelwizard-9x16.mp4" poster="../Care2Cover-gevelwizard-9x16-stilbeeld.png" controls muted loop playsinline preload="metadata"></video>
+  <div class="naast">
+    <figure><img src="media/c2c-statisch.jpg" alt="Huidige ad Care2Cover"><figcaption><b>Nu</b>Een mooi beeld met een algemene belofte.</figcaption></figure>
+    <figure><video src="../Care2Cover-gevelwizard-9x16.mp4" poster="../Care2Cover-gevelwizard-9x16-stilbeeld.png" controls muted loop playsinline preload="metadata"></video><figcaption><b>Kans</b>Met het schuiflijntje ziet de klant meteen hoe zijn toekomstige gevel eruitziet.</figcaption></figure>
+  </div>
     <div class="kaart zw">
       <span class="kick" style="color:#aaa">ONS VOORSTEL</span>
       <h2 style="color:#fff">Hook in 1 seconde, <span class="pil">jullie tool</span> als reden om te klikken</h2>
       <ul class="p">
-        <li><b>Gevelwizard-ad</b> (9x16, hiernaast): kalei of spuitkurk op een echte gevel, voor/na meteen in beeld.</li>
+        <li><b>Gevelwizard-ad</b> (9x16, met schuiflijn): kalei of spuitkurk op een echte gevel, voor/na meteen in beeld.</li>
         <li><b>Korte versies</b> van jullie bestaande video's: de gevel en de vraag in de eerste seconde, grote woorden op beeld.</li>
         <li><b>Werfvideo's</b> met een vast gezicht van Care2Cover: voor, tijdens en na.</li>
         <li>Alles leidt naar <b>de gevelwizard en de offertetool</b>, en elke aanvraag komt binnen met maten en keuze.</li>
       </ul>
       <a class="knop" href="../wizard/" target="_blank" rel="noopener">Probeer de gevelwizard →</a><a class="knop wit" href="../recotex/" target="_blank" rel="noopener">Alle Recotex-ads</a>
     </div>
+  </div>
+</section>
+
+<section id="samen">
+  <span class="kick">SAMEN</span>
+  <h2>Betere ads, meer leads, <span class="pil">sneller offertes</span></h2>
+  <div class="ketting">
+    <div><b>1</b><h3>Betere ads</h3><p>Hook in de eerste seconde, gevel en voor/na meteen in beeld, jullie tool als reden om te klikken.</p></div>
+    <i>→</i>
+    <div><b>2</b><h3>Meer leads</h3><p>Elke aanvraag komt binnen met adres, maten, afwerking en kleur.</p></div>
+    <i>→</i>
+    <div class="g"><b>3</b><h3>Sneller offertes</h3><p>De opmeettool doet het meetwerk van op afstand. Minder plaatsbezoeken voor niets, sneller een prijs bij de klant.</p></div>
   </div>
 </section>
 <footer>Care2Cover · december 2026</footer>
