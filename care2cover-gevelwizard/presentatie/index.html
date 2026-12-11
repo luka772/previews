@@ -42,7 +42,7 @@ ul.p li::before{content:"";position:absolute;left:3px;top:15px;width:11px;height
 .tag.c{background:var(--groen);color:var(--dg)}.tag.r{background:#1f2a44;color:#fff}
 .vids{display:grid;gap:14px}
 .vids.c2{grid-template-columns:repeat(2,1fr)}.vids.c3{grid-template-columns:repeat(3,1fr)}
-.vid video{aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.vid video{aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:14px}
 .vid b{display:block;font-weight:500;font-size:15px;margin-top:8px}
 .vid span{display:block;font-size:13px;color:var(--grijs)}
 .hooks{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start;background:#fff;border-radius:22px;padding:22px 24px}
@@ -70,7 +70,7 @@ td.k{background:#eafaf0}
 .ketting b{width:34px;height:34px;border-radius:50%;background:var(--zwart);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:500}
 .ketting h3{margin:10px 0 6px;font-size:22px}.ketting p{font-size:16px}
 .blad{background:#fff;border-radius:18px;padding:14px;margin:0}.blad img{width:100%;display:block;border-radius:10px}.blad figcaption{font-size:13px;color:var(--grijs);margin-top:8px}
-.naast{display:grid;grid-template-columns:1fr 1fr;gap:14px}.naast figure{margin:0}.naast img,.naast video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block}
+.naast{display:grid;grid-template-columns:1fr 1fr;gap:14px}.naast figure{margin:0}.naast img,.naast video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:18px;display:block}
 .naast figcaption{font-size:14px;margin-top:8px;line-height:1.35}.naast figcaption b{display:block;font-weight:500;font-size:15px}
 .drie{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
 .drie h3{margin:10px 0 2px}
@@ -89,6 +89,14 @@ td.k{background:#eafaf0}
 .staan ul{list-style:none;margin:10px 0 12px}.staan li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--lijn);font-size:16px}
 .st-weg li{border-color:#2c2c2c}.st-goed li b{color:#14853d;font-weight:500}.st-weg li b{font-weight:500}
 .beter{margin-top:22px}.beter ul.p{columns:2;column-gap:40px}.beter ul.p li{break-inside:avoid}
+video:fullscreen,video:-webkit-full-screen{object-fit:contain!important;background:#000!important;border-radius:0!important}
+.groot{display:inline-block;margin-top:6px;font:inherit;font-size:13px;font-weight:500;background:#fff;border:1px solid var(--lijn);border-radius:20px;padding:4px 12px;cursor:pointer}
+#vbox{position:fixed;inset:0;z-index:99;background:rgba(10,10,10,.92);display:flex;align-items:center;justify-content:center;gap:18px;padding:3vh}
+#vbox[hidden]{display:none}
+#vbox video{height:92vh;max-width:92vw;aspect-ratio:auto;border-radius:16px;background:#000;object-fit:contain}
+#vbox button{position:absolute;top:18px;right:22px;font:inherit;font-size:16px;font-weight:500;background:#fff;border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+.prijsw{margin-top:16px;background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45}
+.prijsw b{color:var(--groen);font-weight:500;font-size:17px}
 footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 @media (max-width:900px){
  nav{padding:10px 16px;gap:12px;overflow-x:auto}nav a span{display:none}nav img{height:24px}
@@ -161,14 +169,14 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
   <div class="kolommen">
     <div class="kol"><h3><span class="tag c">CARE2COVER</span>nu actief</h3>
       <div class="vids c2">
-        <div class="vid"><video src="media/c2c-a.mp4" poster="media/c2c-a.jpg" controls playsinline preload="none"></video><b>De vogel</b><span>46 s · sinds 29/05</span></div>
-        <div class="vid"><video src="media/c2c-b.mp4" poster="media/c2c-b.jpg" controls playsinline preload="none"></video><b>De barbecue</b><span>41 s · sinds 02/06</span></div>
+        <div class="vid"><video src="media/c2c-a.mp4" poster="media/c2c-a.jpg" controls playsinline preload="none"></video><button type="button" class="groot">⤢ Bekijk groot</button><b>De vogel</b><span>46 s · sinds 29/05</span></div>
+        <div class="vid"><video src="media/c2c-b.mp4" poster="media/c2c-b.jpg" controls playsinline preload="none"></video><button type="button" class="groot">⤢ Bekijk groot</button><b>De barbecue</b><span>41 s · sinds 02/06</span></div>
       </div></div>
     <div class="kol"><h3><span class="tag r">RECOTEX</span>betere leadgenerator</h3>
       <div class="vids c3">
-        <div class="vid"><video src="../recotex/recotex-2026-09-03-gevelrenovatie.mp4" poster="../recotex/recotex-2026-09-03-gevelrenovatie.jpg" controls playsinline preload="none"></video><b>Wat kost het?</b><span>20 s · sinds 03/09</span></div>
-        <div class="vid"><video src="../recotex/recotex-2026-10-17-isoleren.mp4" poster="../recotex/recotex-2026-10-17-isoleren.jpg" controls playsinline preload="none"></video><b>Dak én gevel</b><span>34 s · sinds 17/10</span></div>
-        <div class="vid"><video src="../recotex/recotex-2026-05-19-gevelwizard.mp4" poster="../recotex/recotex-2026-05-19-gevelwizard.jpg" controls loop playsinline preload="none"></video><b>Gevelwizard</b><span>5 s · sinds 19/05</span></div>
+        <div class="vid"><video src="../recotex/recotex-2026-09-03-gevelrenovatie.mp4" poster="../recotex/recotex-2026-09-03-gevelrenovatie.jpg" controls playsinline preload="none"></video><button type="button" class="groot">⤢ Bekijk groot</button><b>Wat kost het?</b><span>20 s · sinds 03/09</span></div>
+        <div class="vid"><video src="../recotex/recotex-2026-10-17-isoleren.mp4" poster="../recotex/recotex-2026-10-17-isoleren.jpg" controls playsinline preload="none"></video><button type="button" class="groot">⤢ Bekijk groot</button><b>Dak én gevel</b><span>34 s · sinds 17/10</span></div>
+        <div class="vid"><video src="../recotex/recotex-2026-05-19-gevelwizard.mp4" poster="../recotex/recotex-2026-05-19-gevelwizard.jpg" controls loop playsinline preload="none"></video><button type="button" class="groot">⤢ Bekijk groot</button><b>Gevelwizard</b><span>5 s · sinds 19/05</span></div>
       </div></div>
   </div>
 
@@ -206,7 +214,7 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
   <div class="voorstel">
   <div class="naast">
     <figure><img src="media/c2c-statisch.jpg" alt="Huidige ad Care2Cover"><figcaption><b>Nu</b>Een mooi beeld met een algemene belofte.</figcaption></figure>
-    <figure><video src="../Care2Cover-gevelwizard-9x16.mp4" poster="../Care2Cover-gevelwizard-9x16-stilbeeld.png" controls muted loop playsinline preload="metadata"></video><figcaption><b>Kans</b>Met het schuiflijntje ziet de klant meteen hoe zijn toekomstige gevel eruitziet.</figcaption></figure>
+    <figure><video src="../Care2Cover-gevelwizard-9x16.mp4" poster="../Care2Cover-gevelwizard-9x16-stilbeeld.png" controls muted loop playsinline preload="metadata"></video><button type="button" class="groot">⤢ Bekijk groot</button><figcaption><b>Kans</b>Met het schuiflijntje ziet de klant meteen hoe zijn toekomstige gevel eruitziet.</figcaption></figure>
   </div>
     <div class="kaart zw">
       <span class="kick" style="color:#aaa">ONS VOORSTEL</span>
@@ -217,6 +225,7 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
         <li><b>Werfvideo's</b> met een vast gezicht van Care2Cover: voor, tijdens en na.</li>
         <li>Alles leidt naar <b>de gevelwizard en de offertetool</b>, en elke aanvraag komt binnen met maten en keuze.</li>
       </ul>
+      <div class="prijsw">Gevelwizard op jullie site: <b>€ 1.950</b> opstart + <b>€ 149</b> per maand, 300 beelden inbegrepen (extra: € 0,40 per beeld). Excl. btw.</div>
       <a class="knop" href="../wizard/" target="_blank" rel="noopener">Probeer de gevelwizard →</a><a class="knop wit" href="../recotex/" target="_blank" rel="noopener">Alle Recotex-ads</a>
     </div>
   </div>
@@ -282,5 +291,12 @@ footer{text-align:center;font-size:13px;color:var(--grijs);padding:30px 20px}
 <script>
 // maar één video tegelijk laten spelen
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.muted)o.pause()})));
+</script>
+<div id="vbox" hidden><button type="button" id="vboxX">Sluiten ✕</button><video id="vboxV" controls playsinline></video></div>
+<script>
+(function(){const box=document.getElementById('vbox'),vv=document.getElementById('vboxV');
+document.querySelectorAll('.groot').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video');v.pause();vv.src=v.currentSrc||v.getAttribute('src');vv.currentTime=0;vv.muted=false;box.hidden=false;vv.play().catch(()=>{})}));
+function dicht(){vv.pause();box.hidden=true}
+document.getElementById('vboxX').addEventListener('click',dicht);box.addEventListener('click',e=>{if(e.target===box)dicht()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)dicht()});})();
 </script>
 </body></html>
