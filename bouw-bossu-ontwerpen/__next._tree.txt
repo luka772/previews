@@ -1,0 +1,9 @@
+:HL["/previews/bouw-bossu-ontwerpen/_next/static/chunks/3771okoc-u65s.css","style"]
+:HL["/previews/bouw-bossu-ontwerpen/_next/static/media/moon_Bold-s.p.0ywb8l30m6tv5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/previews/bouw-bossu-ontwerpen/_next/static/media/moon_Light-s.p.05actg-vwq6nt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/previews/bouw-bossu-ontwerpen/_next/static/media/ubuntu_Light-s.p.03wufbrl3qkv3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/previews/bouw-bossu-ontwerpen/_next/static/media/ubuntu_Medium-s.p.3egbb_q8t9scr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/previews/bouw-bossu-ontwerpen/_next/static/media/ubuntu_Regular-s.p.19zt44ggiraxe.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/previews/bouw-bossu-ontwerpen/logo/logo.svg","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"9hZN3X27NOPEXMZAZyETN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
